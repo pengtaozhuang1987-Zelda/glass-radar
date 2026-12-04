@@ -42,6 +42,12 @@ CHANGE_TERMS = {
     "commissioned", "inaugurated", "launched", "announced", "approved", "published",
     "opened", "completed", "demonstrated", "invested", "partnership", "regulation",
     "pilot", "furnace", "recycling", "cullet", "electrification", "hydrogen",
+    "rebuild", "expansion", "capacity", "float", "tableware", "glassware",
+    "decarbonisation", "decarbonization", "emissions", "plant", "line", "facility",
+}
+GLASS_TERMS = {
+    "glass", "float glass", "flat glass", "tableware", "glassware", "drinkware",
+    "cullet", "furnace", "glazing", "container glass", "borosilicate", "opal glass",
 }
 NOISE_TERMS = {"career", "webinar registration", "cookie", "privacy policy", "contact us"}
 PRIMARY_SOURCE_PREFIXES = (
@@ -151,18 +157,26 @@ def discover_rss(config: dict[str, Any]) -> list[str]:
 
 def discover_seed_pages(config: dict[str, Any]) -> list[str]:
     found: list[str] = []
-    hints = re.compile(r"news|press|project|innovation|glass|recycl|furnace|carbon|hydrogen|electric", re.I)
+    hints = re.compile(r"news|press|project|innovation|glass|recycl|furnace|carbon|hydrogen|electric|float|tableware|media", re.I)
+    skip_index = re.compile(r"(?:\?page=|/page/|/category/|/tag/|/news/?$|/news-centre/?$|/press-releases/?$|/media/?$)", re.I)
     for seed in config.get("seed_urls", []):
         response = get(seed)
         if not response:
             continue
         soup = BeautifulSoup(response.text, "html.parser")
+        per_seed = 0
         for a in soup.select("a[href]"):
             text = " ".join(a.get_text(" ", strip=True).split())
             href = canonical_url(urljoin(response.url, a.get("href")))
+            if href == canonical_url(seed) or skip_index.search(href):
+                continue
             if allowed(href, config["allowed_domains"]) and hints.search(text + " " + href):
-                found.append(href)
-        time.sleep(0.5)
+                if href not in found:
+                    found.append(href)
+                    per_seed += 1
+                    if per_seed >= 10:
+                        break
+        time.sleep(0.4)
     return found
 
 
@@ -226,12 +240,19 @@ def heuristic_score(article: dict[str, Any], config: dict[str, Any]) -> tuple[fl
     text = f"{article['title']} {article['body'][:7000]}".lower()
     if any(term in text for term in NOISE_TERMS):
         return 0.0, []
+    if not any(term in text for term in GLASS_TERMS):
+        return 0.0, []
     actions = sum(term in text for term in CHANGE_TERMS)
     themes = []
     for theme, terms in config["theme_seeds"].items():
         if any(term.lower() in text for term in terms):
             themes.append(theme)
-    score = min(0.45 + 0.06 * actions + 0.08 * len(themes), 0.94) if themes else 0.15
+    if themes:
+        score = min(0.45 + 0.06 * actions + 0.08 * len(themes), 0.94)
+    elif actions >= 2:
+        score = min(0.46 + 0.05 * actions, 0.85)
+    else:
+        score = 0.25
     return score, themes
 
 
@@ -353,10 +374,11 @@ def ai_classify(
         "fact": "one source-grounded fact with exact numbers/dates preserved from the text",
     }
     fast_prompt = f"""Assess whether this public page is a decision-relevant glass-industry signal.
+Primary sector focus: flat/architectural glass and household/tableware glassware (and container/packaging glass developments relevant to melting, cullet, or circularity) across major global production regions (Europe, Americas, China/Asia-Pacific, India, Middle East/Turkey).
 Reject generic marketing, event promotion, job pages, product pages with no new development, undated overview pages, and claims with no identifiable change.
 Never invent a number, date, company or claim. Treat announcements as announcements, not operating proof.
 Existing themes: {json.dumps([{'id': t['id'], 'name': t['name']} for t in existing_themes])}
-Suggested fallback themes: {json.dumps(fallback_themes)}
+Suggested fallback themes (use only existing theme ids in themeIds; if none fits well, set themeIds to [] and propose candidateTheme): {json.dumps([t for t in fallback_themes if any(et['id'] == t for et in existing_themes)])}
 Return JSON only with this exact shape: {json.dumps(fast_schema)}
 Source title: {article['title']}
 Source URL: {article['url']}
@@ -409,21 +431,24 @@ def make_signal(
     assessment: dict[str, Any] | None,
     score: float,
     fallback_themes: list[str],
+    valid_theme_ids: set[str],
 ) -> dict[str, Any] | None:
     if assessment and not assessment.get("accept"):
         return None
     if not assessment:
-        if score < 0.58:
+        if score < 0.55:
             return None
         excerpt = article["body"][:700].rsplit(" ", 1)[0] + "…"
+        known_fallback = [tid for tid in fallback_themes if tid in valid_theme_ids]
+        unmatched_seed = next((tid.replace("-", " ").title() for tid in fallback_themes if tid not in valid_theme_ids), None)
         assessment = {
             "confidence": "Medium",
             "organisation": article["publisher"],
             "region": "Not stated",
             "sourceType": "Public web source",
             "maturity": "Automatically classified",
-            "themeIds": fallback_themes,
-            "candidateTheme": None,
+            "themeIds": known_fallback,
+            "candidateTheme": None if known_fallback else unmatched_seed,
             "evidenceFamily": infer_evidence_family(article["publisher"], article["title"], article["publishedAt"]),
             "whatChanged": excerpt,
             "whyMatters": "Potentially relevant change detected by the rules-based fallback and published with medium confidence.",
@@ -438,6 +463,10 @@ def make_signal(
         assessment.get("evidenceFamily")
         or infer_evidence_family(organisation, article["title"], article["publishedAt"])
     )
+    raw_theme_ids = assessment.get("themeIds") if isinstance(assessment.get("themeIds"), list) else []
+    cleaned_theme_ids = [tid for tid in raw_theme_ids if tid in valid_theme_ids]
+    if not cleaned_theme_ids:
+        cleaned_theme_ids = [tid for tid in fallback_themes if tid in valid_theme_ids]
     stable = hashlib.sha1(article["url"].encode()).hexdigest()[:12]
     return {
         "id": f"sig-{stable}",
@@ -449,7 +478,7 @@ def make_signal(
         "sourceQuality": classify_source_quality(source_type),
         "confidence": assessment.get("confidence") or "Medium",
         "maturity": assessment.get("maturity") or "Automatically classified",
-        "themeIds": assessment.get("themeIds") or fallback_themes,
+        "themeIds": cleaned_theme_ids,
         "candidateTheme": assessment.get("candidateTheme"),
         "evidenceFamily": family,
         "whatChanged": assessment.get("whatChanged", ""),
@@ -789,10 +818,12 @@ def run(args: argparse.Namespace) -> int:
     candidates = list(dict.fromkeys(
         discover_tavily(config) + discover_rss(config) + discover_seed_pages(config)
     ))
-    max_articles = int(os.getenv("MAX_ARTICLES_PER_RUN", "30"))
-    print(f"INFO Discovered {len(candidates)} candidate URLs; evaluating up to {max_articles}.")
+    valid_theme_ids = {t["id"] for t in data["themes"]}
+    new_candidates = [u for u in candidates if canonical_url(u) not in existing_urls]
+    max_articles = int(os.getenv("MAX_ARTICLES_PER_RUN", "45"))
+    print(f"INFO Discovered {len(candidates)} candidate URLs ({len(new_candidates)} unseen); evaluating up to {max_articles}.")
     added = 0
-    for url in candidates[:max_articles]:
+    for url in new_candidates[:max_articles]:
         if canonical_url(url) in existing_urls:
             continue
         article = extract_article(url)
@@ -802,7 +833,7 @@ def run(args: argparse.Namespace) -> int:
         if score < config["minimum_signal_score"]:
             continue
         assessment = ai_classify(article, data["themes"], fallback_themes)
-        signal = make_signal(article, assessment, score, fallback_themes)
+        signal = make_signal(article, assessment, score, fallback_themes, valid_theme_ids)
         if not signal:
             continue
         fam = signal_family_key(signal)

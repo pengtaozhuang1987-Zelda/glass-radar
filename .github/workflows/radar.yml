@@ -43,8 +43,8 @@ jobs:
           AI_REASONING_MODEL: ${{ vars.AI_REASONING_MODEL || 'gemini-3.8-flash' }}
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           RADAR_USER_AGENT: ${{ vars.RADAR_USER_AGENT }}
-          MAX_RESULTS_PER_QUERY: "6"
-          MAX_ARTICLES_PER_RUN: "30"
+          MAX_RESULTS_PER_QUERY: "8"
+          MAX_ARTICLES_PER_RUN: "45"
           FORCE_MONTHLY: ${{ github.event.inputs.generate_monthly || 'false' }}
         run: |
           if [ "$FORCE_MONTHLY" = "true" ]; then

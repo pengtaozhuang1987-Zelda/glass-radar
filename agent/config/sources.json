@@ -1,50 +1,76 @@
 {
   "search_queries": [
-    "glass furnace electrification hybrid melting official announcement",
-    "glass cullet closed-loop recycling official report",
-    "glass manufacturing hydrogen oxy-fuel official project",
-    "flat glass recycled content regulation",
-    "container glass lightweighting reuse official announcement",
-    "glass manufacturing digital twin AI inspection official"
+    "flat glass float furnace electrification hybrid melting hydrogen project",
+    "tableware glass OR glassware manufacturing furnace capacity decarbonization",
+    "Saint-Gobain AGC NSG Pilkington Guardian Vitro flat glass furnace announcement",
+    "Sisecam Arc International Libbey Borosil tableware glassware plant investment",
+    "flat glass container tableware cullet closed-loop recycling policy standard",
+    "China India US Europe Middle East flat glass manufacturing transition"
   ],
   "allowed_domains": [
     "saint-gobain.com",
     "agc.com",
     "agc-glass.eu",
+    "nsg.com",
+    "pilkington.com",
+    "guardianglass.com",
+    "guardian.com",
+    "vitro.com",
+    "sisecam.com",
+    "sisecam.com.tr",
+    "xinyiglass.com",
+    "fuyaogroup.com",
+    "arc-intl.com",
+    "libbey.com",
+    "borosil.com",
     "o-i.com",
     "ardaghgroup.com",
     "verallia.com",
     "vetropack.com",
-    "schott-pharma.com",
     "corning.com",
     "feve.org",
     "glassforeurope.com",
+    "gpi.org",
+    "itakyo.or.jp",
     "ec.europa.eu",
     "cordis.europa.eu",
+    "energy.gov",
     "glassonline.com",
-    "glass-international.com"
+    "glass-international.com",
+    "glassonweb.com",
+    "glassglobal.com"
   ],
   "rss_feeds": [
     "https://feve.org/feed/",
     "https://glassforeurope.com/feed/",
-    "https://www.glassonline.com/feed/"
+    "https://www.glassonline.com/feed/",
+    "https://www.glassonweb.com/rss.xml"
   ],
   "seed_urls": [
     "https://feve.org/glass-news/",
     "https://glassforeurope.com/our-news/",
     "https://www.saint-gobain.com/en/news",
     "https://www.agc.com/en/news/",
-    "https://www.o-i.com/news/",
-    "https://www.ardaghgroup.com/news-centre",
-    "https://www.verallia.com/en/news/"
+    "https://www.pilkington.com/en/global/news",
+    "https://vitro.com/en/news-center/",
+    "https://www.sisecam.com.tr/en/media",
+    "https://www.arc-intl.com/en/Medias/Press-releases",
+    "https://www.borosil.com/media",
+    "https://www.xinyiglass.com/en/news/index.asp",
+    "https://www.gpi.org/press-releases",
+    "https://www.glassonline.com/category/news/",
+    "https://www.glassonweb.com/news",
+    "https://www.glassglobal.com/news"
   ],
   "theme_seeds": {
-    "electric-hybrid-melting": ["electric furnace", "electrified furnace", "hybrid furnace", "electric melting", "electro-boost"],
-    "closed-loop-recycling": ["cullet", "closed-loop", "glass recycling", "dismantling", "recycled glass"],
-    "energy-infrastructure": ["grid capacity", "renewable electricity", "hydrogen infrastructure", "energy price", "low-carbon energy"],
-    "recycled-content-rules": ["recycled content", "mass balance", "ISO 14021", "product declaration"]
+    "electric-hybrid-melting": ["electric furnace", "electrified furnace", "hybrid furnace", "electric melting", "electro-boost", "oxy-fuel", "hydrogen"],
+    "closed-loop-recycling": ["cullet", "closed-loop", "glass recycling", "dismantling", "recycled glass", "post-consumer"],
+    "energy-infrastructure": ["grid capacity", "renewable electricity", "hydrogen infrastructure", "energy price", "low-carbon energy", "ppa"],
+    "recycled-content-rules": ["recycled content", "mass balance", "ISO 14021", "product declaration", "epd", "cbam", "regulation"],
+    "tableware-capacity-shift": ["tableware", "glassware", "drinkware", "opal glass", "borosilicate", "pressed glass", "blown glass"],
+    "flat-glass-capacity-shift": ["float glass", "flat glass", "architectural glass", "low-e", "float line", "furnace rebuild"]
   },
-  "minimum_signal_score": 0.58,
+  "minimum_signal_score": 0.55,
   "automatic_publication": true,
   "candidate_theme_thresholds": {
     "independent_signals": 3,
