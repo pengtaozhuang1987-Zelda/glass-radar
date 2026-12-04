@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Evidence-led glass industry intelligence radar">
+  <title>Glass / Radar</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23bcff28'/%3E%3Cpath d='M17 43 43 17M29 47l18-18' stroke='%23111710' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+        <div><strong>GLASS / RADAR</strong><small>INDUSTRY INTELLIGENCE</small></div>
+      </div>
+      <nav aria-label="Primary navigation">
+        <button class="nav-item active" data-view="overview"><span>⌂</span>Overview</button>
+        <button class="nav-item" data-view="signals"><span>↗</span>Latest signals</button>
+        <button class="nav-item" data-view="trends"><span>◫</span>Trend map</button>
+        <button class="nav-item" data-view="watchlist"><span>◎</span>Watchlist</button>
+        <button class="nav-item" data-view="reports"><span>＋</span>Monthly outlook</button>
+      </nav>
+      <div class="sidebar-section">
+        <p>INTELLIGENCE LENSES</p>
+        <button class="lens" data-lens="Decarbonisation"><i class="lime"></i>Decarbonisation</button>
+        <button class="lens" data-lens="Circularity"><i class="green"></i>Circularity</button>
+        <button class="lens" data-lens="Policy & market"><i class="orange"></i>Policy & market</button>
+      </div>
+      <div class="evidence-note">
+        <b>NO HYPE</b>
+        <p>Every insight links back to traceable evidence.</p>
+      </div>
+      <div class="sidebar-footer"><span class="status-dot"></span><span>Evidence mode</span></div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <label class="search-box">
+          <span>⌕</span>
+          <input id="globalSearch" type="search" placeholder="Search signals, technologies, companies…" autocomplete="off">
+          <kbd>⌘ K</kbd>
+        </label>
+        <div class="top-actions">
+          <span class="updated" id="updatedLabel"><i></i>Loading…</span>
+          <button class="secondary-btn" id="methodologyBtn">Methodology</button>
+          <button class="primary-btn" data-view="reports">Read monthly outlook ↗</button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1">
+        <section class="view active" id="view-overview" aria-labelledby="overviewTitle">
+          <div class="hero-row">
+            <div>
+              <p class="eyebrow">PUBLIC-SOURCE INTELLIGENCE · <span id="periodLabel">ROLLING 12 MONTHS</span></p>
+              <h1 id="overviewTitle">Glass industry at a glance</h1>
+              <p class="lede">Signals that may reshape energy, circularity and manufacturing across the glass value chain.</p>
+            </div>
+            <div class="range-switch" role="group" aria-label="Time range">
+              <button data-days="90">90D</button><button class="active" data-days="365">12M</button><button data-days="1095">3Y</button>
+            </div>
+          </div>
+
+          <div class="metric-grid" id="metricGrid"></div>
+
+          <div class="dashboard-grid">
+            <article class="panel trend-pulse">
+              <div class="panel-head"><div><p class="eyebrow">TREND PULSE</p><h2>Evidence is clustering</h2></div><button class="icon-btn" data-view="trends">↗</button></div>
+              <div id="pulseChart" class="pulse-chart" aria-label="Trend score comparison"></div>
+            </article>
+            <article class="panel emerging">
+              <div class="panel-head"><div><p class="eyebrow">LEADING THEMES</p><h2>Where momentum is building</h2></div><button class="text-btn" data-view="trends">View map →</button></div>
+              <div id="themePreview"></div>
+            </article>
+          </div>
+
+          <article class="latest-panel panel">
+            <div class="panel-head"><div><p class="eyebrow">LATEST EVIDENCE</p><h2>Signals worth examining</h2></div><button class="text-btn" data-view="signals">See all signals →</button></div>
+            <div id="latestSignals" class="signal-list"></div>
+          </article>
+        </section>
+
+        <section class="view" id="view-signals" aria-labelledby="signalsTitle">
+          <div class="page-head"><div><p class="eyebrow">EVIDENCE LIBRARY</p><h1 id="signalsTitle">Latest signals</h1><p class="lede">Facts from sources, separated from AI interpretation.</p></div><div class="filter-row" id="signalFilters"></div></div>
+          <div id="signalsGrid" class="cards-grid"></div>
+        </section>
+
+        <section class="view" id="view-trends" aria-labelledby="trendsTitle">
+          <div class="page-head"><div><p class="eyebrow">EVIDENCE → THEMES → TRENDS</p><h1 id="trendsTitle">Trend map</h1><p class="lede">Themes are earned by evidence; they are not fixed categories.</p></div></div>
+          <div class="stage-legend"><span>Candidate</span><span>Emerging</span><span>Accelerating</span><span>Mature</span><span>Weakening</span><span>Dormant</span></div>
+          <div id="trendGrid" class="trend-grid"></div>
+        </section>
+
+        <section class="view" id="view-watchlist" aria-labelledby="watchTitle">
+          <div class="page-head"><div><p class="eyebrow">FOLLOW THE NEXT EVIDENCE</p><h1 id="watchTitle">Watchlist</h1><p class="lede">Specific questions the collection agent should revisit.</p></div></div>
+          <div id="watchGrid" class="watch-grid"></div>
+        </section>
+
+        <section class="view" id="view-reports" aria-labelledby="reportsTitle">
+          <div class="page-head"><div><p class="eyebrow">MONTHLY INTELLIGENCE</p><h1 id="reportsTitle">Latest monthly outlook</h1><p class="lede">A ten-minute view of what changed, what matters and what to watch.</p></div></div>
+          <div id="reportContent"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="detail-drawer" id="detailDrawer" aria-hidden="true" aria-label="Evidence detail">
+    <div class="drawer-head"><span id="drawerKind">EVIDENCE</span><button class="close-btn" id="closeDrawer" aria-label="Close">×</button></div>
+    <div class="drawer-content" id="drawerContent"></div>
+  </aside>
+
+  <dialog id="methodologyDialog">
+    <button class="close-btn dialog-close" aria-label="Close">×</button>
+    <p class="eyebrow">METHODOLOGY</p>
+    <h2>No insight without evidence</h2>
+    <div class="method-flow"><span>1 · Collect</span><b>→</b><span>2 · Challenge</span><b>→</b><span>3 · Translate</span><b>→</b><span>4 · Watch</span></div>
+    <h3>How a theme earns status</h3>
+    <p>Signals are deduplicated, assessed for source quality and linked to one or more themes. A new theme is automatically displayed as Emerging only after reaching at least three independent signals, two organisations, two primary sources and 0.78 semantic coherence. Scores combine signal diversity, source quality, maturity and recency.</p>
+    <h3>Reading discipline</h3>
+    <p>Reported facts and AI interpretation are shown separately. Announcements are not treated as commissioned capacity; patents are not treated as commercial readiness; one source is not a trend.</p>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>This application needs JavaScript to display the evidence radar.</noscript>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

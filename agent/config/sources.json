@@ -1,0 +1,55 @@
+{
+  "search_queries": [
+    "glass furnace electrification hybrid melting official announcement",
+    "glass cullet closed-loop recycling official report",
+    "glass manufacturing hydrogen oxy-fuel official project",
+    "flat glass recycled content regulation",
+    "container glass lightweighting reuse official announcement",
+    "glass manufacturing digital twin AI inspection official"
+  ],
+  "allowed_domains": [
+    "saint-gobain.com",
+    "agc.com",
+    "agc-glass.eu",
+    "o-i.com",
+    "ardaghgroup.com",
+    "verallia.com",
+    "vetropack.com",
+    "schott-pharma.com",
+    "corning.com",
+    "feve.org",
+    "glassforeurope.com",
+    "ec.europa.eu",
+    "cordis.europa.eu",
+    "glassonline.com",
+    "glass-international.com"
+  ],
+  "rss_feeds": [
+    "https://feve.org/feed/",
+    "https://glassforeurope.com/feed/",
+    "https://www.glassonline.com/feed/"
+  ],
+  "seed_urls": [
+    "https://feve.org/glass-news/",
+    "https://glassforeurope.com/our-news/",
+    "https://www.saint-gobain.com/en/news",
+    "https://www.agc.com/en/news/",
+    "https://www.o-i.com/news/",
+    "https://www.ardaghgroup.com/news-centre",
+    "https://www.verallia.com/en/news/"
+  ],
+  "theme_seeds": {
+    "electric-hybrid-melting": ["electric furnace", "electrified furnace", "hybrid furnace", "electric melting", "electro-boost"],
+    "closed-loop-recycling": ["cullet", "closed-loop", "glass recycling", "dismantling", "recycled glass"],
+    "energy-infrastructure": ["grid capacity", "renewable electricity", "hydrogen infrastructure", "energy price", "low-carbon energy"],
+    "recycled-content-rules": ["recycled content", "mass balance", "ISO 14021", "product declaration"]
+  },
+  "minimum_signal_score": 0.58,
+  "automatic_publication": true,
+  "candidate_theme_thresholds": {
+    "independent_signals": 3,
+    "organisations": 2,
+    "primary_sources": 2,
+    "semantic_coherence": 0.78
+  }
+}

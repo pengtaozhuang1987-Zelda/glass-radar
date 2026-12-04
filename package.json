@@ -1,0 +1,11 @@
+{
+  "name": "glass-industry-intelligence-radar",
+  "version": "0.6.0",
+  "private": true,
+  "description": "Evidence-led glass industry intelligence radar with autonomous collection pipeline",
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "test": "node scripts/validate-data.mjs"
+  },
+  "engines": {"node": ">=20"}
+}

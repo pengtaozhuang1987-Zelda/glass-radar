@@ -1,0 +1,318 @@
+{
+  "meta": {
+    "product": "Glass / Radar",
+    "subtitle": "Evidence-led industry intelligence",
+    "asOf": "2026-11-26",
+    "mode": "fully-automated",
+    "notice": "Signals, qualifying new themes and monthly intelligence are published automatically from public-source evidence.",
+    "lastPipelineRun": null
+  },
+  "themes": [
+    {
+      "id": "electric-hybrid-melting",
+      "name": "Electric & hybrid melting",
+      "category": "Decarbonisation",
+      "status": "Accelerating",
+      "score": 88,
+      "previousScore": 81,
+      "summary": "Pilot validation and announced industrial-scale projects are moving hybrid melting from demonstration toward deployment.",
+      "whyLabel": "Multiple primary-source signals now cover a year of stable pilot operation, an operating hybrid insulation-glass furnace and a planned large flat-glass installation. Economics, grid capacity and project delivery remain open.",
+      "signalIds": [
+        "sig-furhy-aviles",
+        "sig-volta-year-one",
+        "sig-isover-etten-leur",
+        "sig-feve-blueprint"
+      ],
+      "published": true
+    },
+    {
+      "id": "closed-loop-recycling",
+      "name": "Closed-loop glass recycling",
+      "category": "Circularity",
+      "status": "Accelerating",
+      "score": 84,
+      "previousScore": 77,
+      "summary": "Cullet is increasingly treated as both a circularity lever and an enabler of lower-energy melting, while collection quality remains the bottleneck.",
+      "whyLabel": "Sector guidance now links cullet quality, recycled-content accounting, energy reduction and electrification. Evidence is strong on the need, but infrastructure and contamination constraints limit scale.",
+      "signalIds": [
+        "sig-flat-glass-recycling-qa",
+        "sig-recycled-content-definition",
+        "sig-volta-year-one",
+        "sig-feve-blueprint"
+      ],
+      "published": true
+    },
+    {
+      "id": "energy-infrastructure",
+      "name": "Clean-energy infrastructure",
+      "category": "Policy & market",
+      "status": "Emerging",
+      "score": 69,
+      "previousScore": 61,
+      "summary": "Access to affordable low-carbon electricity, hydrogen and grid capacity is becoming a gating factor for furnace transitions.",
+      "whyLabel": "Industry-wide evidence consistently names energy price, electricity availability and infrastructure as deployment constraints. The theme is material but still shaped more by enabling conditions than completed projects.",
+      "signalIds": [
+        "sig-feve-blueprint",
+        "sig-furhy-aviles",
+        "sig-volta-year-one"
+      ],
+      "published": true
+    },
+    {
+      "id": "recycled-content-rules",
+      "name": "Recycled-content measurement",
+      "category": "Policy & market",
+      "status": "Candidate",
+      "score": 48,
+      "previousScore": null,
+      "summary": "A common definition and calculation method for recycled content is emerging as a distinct policy and claims issue.",
+      "whyLabel": "The topic has clear policy relevance but currently rests on too few independent evidence families to graduate beyond Candidate.",
+      "signalIds": [
+        "sig-recycled-content-definition",
+        "sig-flat-glass-recycling-qa"
+      ],
+      "published": true
+    }
+  ],
+  "signals": [
+    {
+      "id": "sig-flat-glass-recycling-qa",
+      "title": "Glass for Europe maps the practical bottlenecks to closed-loop flat-glass recycling",
+      "publishedAt": "2026-10-15",
+      "organisation": "Glass for Europe",
+      "region": "Europe",
+      "sourceType": "Industry association guidance",
+      "sourceQuality": "Primary",
+      "confidence": "High",
+      "maturity": "Sector guidance",
+      "themeIds": [
+        "closed-loop-recycling",
+        "recycled-content-rules"
+      ],
+      "whatChanged": "A 2026 Q&A consolidates the sector’s view of collection, dismantling, contamination, cullet economics and the link between recycling and furnace electrification.",
+      "whyMatters": "It frames cullet supply quality—not theoretical recyclability—as the limiting system condition. It also quantifies the energy benefit of higher cullet use and identifies construction and demolition glass as the largest underused stream.",
+      "practicalImplication": "Material and sourcing teams should distinguish recycled-content claims from verified closed-loop input quality, and track dismantling, sorting and local cullet infrastructure alongside furnace technology.",
+      "watchNext": "Implementation of end-of-life vehicle requirements; selective dismantling capacity; consistent measurement methods; evidence of higher post-consumer cullet use in flat glass.",
+      "fact": "The document says every additional 10% cullet can reduce energy consumption by 2–3%, while only 5% of construction and demolition flat glass is effectively recycled today.",
+      "interpretation": "Recycling performance is increasingly a supply-chain and quality-control challenge rather than a materials-science challenge.",
+      "source": {
+        "title": "Q&A Understanding Flat Glass Recycling",
+        "publisher": "Glass for Europe",
+        "url": "https://glassforeurope.com/wp-content/uploads/2026/10/Glass-for-Europe_QA_Understanding_Circular-Economy_2026.pdf"
+      },
+      "published": true,
+      "publicationMode": "automatic"
+    },
+    {
+      "id": "sig-furhy-aviles",
+      "title": "Saint-Gobain and AGC announce a large-scale highly electrified flat-glass furnace in Avilés",
+      "publishedAt": "2026-08-06",
+      "organisation": "Saint-Gobain + AGC",
+      "region": "Spain",
+      "sourceType": "Official company release",
+      "sourceQuality": "Primary",
+      "confidence": "High",
+      "maturity": "Planned industrial deployment",
+      "themeIds": [
+        "electric-hybrid-melting",
+        "energy-infrastructure"
+      ],
+      "whatChanged": "The partners announced the FurHy project: a large flat-glass furnace targeting 75% electrification, with construction expected to begin in January 2027.",
+      "whyMatters": "The proposal moves the technology from a smaller pilot toward a large production asset and provides a concrete test of whether high-electrification melting can scale in flat glass.",
+      "practicalImplication": "Lower-carbon flat glass may become more available, but the commercial case will remain sensitive to electricity sourcing, grid capacity, commissioning performance and investment support.",
+      "watchNext": "Construction start, commissioning timetable, achieved electricity share, glass quality, pull rate, energy cost and verified emissions performance.",
+      "fact": "The release targets 75% electrification, approximately 80 kt CO₂e avoided per year and 265 GWh annual natural-gas savings compared with a standard furnace.",
+      "interpretation": "This is a scale-up commitment, not yet operating evidence; delivery milestones should be tracked separately from announced performance.",
+      "source": {
+        "title": "Saint-Gobain and AGC partner to innovate with large-scale highly electrified furnace to cut CO₂ emissions from flat glass production",
+        "publisher": "Saint-Gobain",
+        "url": "https://www.saint-gobain.com/en/news/saint-gobain-and-agc-partner-innovate-large-scale-highly-electrified-furnace-cut-co2-emissions"
+      },
+      "published": true,
+      "publicationMode": "automatic"
+    },
+    {
+      "id": "sig-recycled-content-definition",
+      "title": "Flat-glass sector proposes a harmonised definition of recycled content",
+      "publishedAt": "2026-08-01",
+      "organisation": "Glass for Europe",
+      "region": "Europe",
+      "sourceType": "Position paper",
+      "sourceQuality": "Primary",
+      "confidence": "High",
+      "maturity": "Policy proposal",
+      "themeIds": [
+        "closed-loop-recycling",
+        "recycled-content-rules"
+      ],
+      "whatChanged": "Glass for Europe published a sector-specific definition and calculation approach that separates furnace-process cullet from pre- and post-consumer material.",
+      "whyMatters": "Comparable definitions affect product claims, supplier data and the credibility of recycled-content reporting.",
+      "practicalImplication": "Procurement and material teams should ask suppliers which cullet categories are included, what mass-balance period is used and whether furnace-line rejects are excluded from recycled content.",
+      "watchNext": "Adoption in standards, regulation and environmental product declarations; alignment between supplier reporting methods.",
+      "fact": "The proposal counts pre-consumer and post-consumer cullet as recycled content and excludes material reintroduced into the same process under the cited ISO definition.",
+      "interpretation": "The market is moving from broad circularity claims toward more auditable accounting rules.",
+      "source": {
+        "title": "Position paper on a harmonised definition of recycled content in the flat glass sector",
+        "publisher": "Glass for Europe",
+        "url": "https://glassforeurope.com/position-paper-on-a-harmonised-definition-of-recycled-content-in-the-flat-glass-sector/"
+      },
+      "published": true,
+      "publicationMode": "automatic"
+    },
+    {
+      "id": "sig-volta-year-one",
+      "title": "VOLTA reports one year of continuous hybrid melting at industrial pilot scale",
+      "publishedAt": "2026-06-24",
+      "organisation": "Saint-Gobain + AGC",
+      "region": "Czech Republic",
+      "sourceType": "Official company release",
+      "sourceQuality": "Primary",
+      "confidence": "High",
+      "maturity": "Operating pilot",
+      "themeIds": [
+        "electric-hybrid-melting",
+        "closed-loop-recycling",
+        "energy-infrastructure"
+      ],
+      "whatChanged": "The VOLTA pilot completed a year of continuous operation with the partners reporting stable production and performance in line with design expectations.",
+      "whyMatters": "A full operating year is stronger evidence than a launch announcement and reduces uncertainty around process stability, temperature control and glass quality.",
+      "practicalImplication": "The evidence supports closer monitoring of industrial-scale projects, while cost, electricity-gas balance and capital requirements remain unresolved.",
+      "watchNext": "Independent validation, industrial extrapolation, refractory life, maintenance performance and cost per tonne at different electricity shares.",
+      "fact": "The partners report 50% electricity, 88% cullet in standard operation, 66% lower fossil-fuel consumption and 71% lower Scope 1+3 CO₂ emissions for gas and raw materials versus their reference.",
+      "interpretation": "The technology has passed an important reliability milestone, but the next risk moves from technical feasibility to scale-up economics and infrastructure.",
+      "source": {
+        "title": "VOLTA: One year demonstrating hybrid melting at industrial scale",
+        "publisher": "Saint-Gobain",
+        "url": "https://www.saint-gobain.com/en/news/volta-one-year-demonstrating-hybrid-melting-industrial-scale"
+      },
+      "published": true,
+      "publicationMode": "automatic"
+    },
+    {
+      "id": "sig-feve-blueprint",
+      "title": "FEVE reports more than 150 container-glass decarbonisation and innovation projects",
+      "publishedAt": "2026-03-02",
+      "organisation": "FEVE",
+      "region": "Europe",
+      "sourceType": "Industry association report",
+      "sourceQuality": "Primary",
+      "confidence": "Medium-high",
+      "maturity": "Portfolio evidence",
+      "themeIds": [
+        "electric-hybrid-melting",
+        "closed-loop-recycling",
+        "energy-infrastructure"
+      ],
+      "whatChanged": "FEVE’s 2025 update describes the European container-glass energy transition as operational, with a broad portfolio of furnace, fuel and circular-logistics projects.",
+      "whyMatters": "The evidence indicates that decarbonisation is no longer limited to isolated pilots, while also highlighting the infrastructure and capital needed for scale.",
+      "practicalImplication": "Supplier roadmaps should be assessed by project type and maturity rather than by a single net-zero commitment.",
+      "watchNext": "Share of projects commissioned versus announced; verified energy and emissions results; investment pace; grid and low-carbon fuel availability.",
+      "fact": "FEVE reports 150+ projects, over €600 million annual investment, an 80.8% collection-for-recycling rate and around €20 billion additional capital expenditure needed by 2050.",
+      "interpretation": "The transition is broadening, but enabling infrastructure may determine the pace more than the availability of technology concepts.",
+      "source": {
+        "title": "Accelerating the European container glass industry’s energy transition: FEVE releases 2025 decarbonisation blueprint",
+        "publisher": "FEVE",
+        "url": "https://feve.org/accelerating-the-european-container-glass-industrys-energy-transition-feve-releases-2025-decarbonisation-blueprint/"
+      },
+      "published": true,
+      "publicationMode": "automatic"
+    },
+    {
+      "id": "sig-isover-etten-leur",
+      "title": "Isover puts a hybrid glass furnace into operation in the Netherlands",
+      "publishedAt": "2025-01-20",
+      "organisation": "Saint-Gobain Isover",
+      "region": "Netherlands",
+      "sourceType": "Official company release",
+      "sourceQuality": "Primary",
+      "confidence": "High",
+      "maturity": "Operating industrial asset",
+      "themeIds": [
+        "electric-hybrid-melting"
+      ],
+      "whatChanged": "Isover inaugurated a furnace combining electricity, natural gas and on-site oxygen at Etten-Leur, with electricity able to provide up to half of the heat demand.",
+      "whyMatters": "It provides operating industrial evidence outside flat glass and shows a hybrid route being applied to insulation glass.",
+      "practicalImplication": "Different glass segments may electrify at different rates; evidence should be segmented by product, furnace design and quality requirements.",
+      "watchNext": "Long-term energy use, maintenance, product quality, replication across the network and dependence on electricity prices.",
+      "fact": "The company reports 55% lower gas use, 26% lower total energy consumption and 70% recycled glass feedstock at the site.",
+      "interpretation": "The installation strengthens the case for hybrid melting but should not be generalized directly to every glass composition and production route.",
+      "source": {
+        "title": "Isover inaugurates the first hybrid glass furnace in the Netherlands",
+        "publisher": "Saint-Gobain",
+        "url": "https://www.saint-gobain.com/en/news/isover-inaugurates-first-hybrid-glass-furnace-netherlands"
+      },
+      "published": true,
+      "publicationMode": "automatic"
+    }
+  ],
+  "watchlist": [
+    {
+      "id": "watch-furhy",
+      "title": "FurHy construction and commissioning",
+      "question": "Does the Avilés project start on schedule and retain its targeted electrification level at commissioning?",
+      "themeId": "electric-hybrid-melting",
+      "priority": "High",
+      "nextCheck": "2027-02-01"
+    },
+    {
+      "id": "watch-cullet",
+      "title": "Post-consumer flat-glass cullet",
+      "question": "Do new dismantling and sorting systems translate into verified closed-loop input at industrial scale?",
+      "themeId": "closed-loop-recycling",
+      "priority": "High",
+      "nextCheck": "2027-01-15"
+    },
+    {
+      "id": "watch-definitions",
+      "title": "Recycled-content claims",
+      "question": "Which standards or supplier declarations adopt the proposed harmonised definition?",
+      "themeId": "recycled-content-rules",
+      "priority": "Medium",
+      "nextCheck": "2027-01-31"
+    }
+  ],
+  "monthlyReports": [
+    {
+      "id": "report-2026-11",
+      "month": "2026-11",
+      "title": "Glass Industry Intelligence — November 2026",
+      "status": "Automatically generated",
+      "executiveSummary": "The strongest evidence continues to cluster around hybrid melting and closed-loop recycling. Recent sector guidance adds precision on cullet quality and recycled-content accounting, while large-scale electrification remains dependent on project delivery, low-carbon electricity and cost.",
+      "metrics": {
+        "sourcesScanned": 6,
+        "potentialSignals": 6,
+        "qualifiedSignals": 6,
+        "selectedSignals": 4
+      },
+      "majorShifts": [
+        {
+          "themeId": "closed-loop-recycling",
+          "movement": "+7",
+          "note": "New guidance strengthens the evidence on supply-chain bottlenecks and energy benefits."
+        },
+        {
+          "themeId": "electric-hybrid-melting",
+          "movement": "+7",
+          "note": "Operating evidence and an announced scale-up project reinforce momentum."
+        },
+        {
+          "themeId": "recycled-content-rules",
+          "movement": "NEW",
+          "note": "A distinct measurement and claims theme has enough evidence to monitor as Candidate."
+        }
+      ],
+      "keySignalIds": [
+        "sig-flat-glass-recycling-qa",
+        "sig-furhy-aviles",
+        "sig-recycled-content-definition",
+        "sig-volta-year-one"
+      ],
+      "nextMonth": [
+        "Look for implementation evidence on selective dismantling and high-quality cullet sorting.",
+        "Track FurHy construction milestones and any change to the 2027 timetable.",
+        "Separate independent operating results from supplier or association claims.",
+        "Monitor standards and product declarations for adoption of common recycled-content definitions."
+      ]
+    }
+  ]
+}
