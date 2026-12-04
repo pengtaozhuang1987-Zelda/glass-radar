@@ -2,26 +2,26 @@
   "meta": {
     "product": "Glass / Radar",
     "subtitle": "Evidence-led industry intelligence",
-    "asOf": "2026-11-26",
-    "mode": "fully-automated",
+    "asOf": "2026-12-04",
+    "mode": "automated",
     "notice": "Signals, qualifying new themes and monthly intelligence are published automatically from public-source evidence.",
-    "lastPipelineRun": null
+    "lastPipelineRun": "2026-12-04T20:01:11.674398+00:00"
   },
   "themes": [
     {
       "id": "electric-hybrid-melting",
       "name": "Electric & hybrid melting",
       "category": "Decarbonisation",
-      "status": "Accelerating",
-      "score": 88,
-      "previousScore": 81,
+      "status": "Weakening",
+      "score": 72,
+      "previousScore": 88,
       "summary": "Pilot validation and announced industrial-scale projects are moving hybrid melting from demonstration toward deployment.",
       "whyLabel": "Multiple primary-source signals now cover a year of stable pilot operation, an operating hybrid insulation-glass furnace and a planned large flat-glass installation. Economics, grid capacity and project delivery remain open.",
       "signalIds": [
         "sig-furhy-aviles",
         "sig-volta-year-one",
-        "sig-isover-etten-leur",
-        "sig-feve-blueprint"
+        "sig-feve-blueprint",
+        "sig-isover-etten-leur"
       ],
       "published": true
     },
@@ -29,16 +29,18 @@
       "id": "closed-loop-recycling",
       "name": "Closed-loop glass recycling",
       "category": "Circularity",
-      "status": "Accelerating",
-      "score": 84,
-      "previousScore": 77,
+      "status": "Mature",
+      "score": 86,
+      "previousScore": 84,
       "summary": "Cullet is increasingly treated as both a circularity lever and an enabler of lower-energy melting, while collection quality remains the bottleneck.",
       "whyLabel": "Sector guidance now links cullet quality, recycled-content accounting, energy reduction and electrification. Evidence is strong on the need, but infrastructure and contamination constraints limit scale.",
       "signalIds": [
         "sig-flat-glass-recycling-qa",
         "sig-recycled-content-definition",
         "sig-volta-year-one",
-        "sig-feve-blueprint"
+        "sig-feve-blueprint",
+        "sig-90359c493d70",
+        "sig-30660875fcf3"
       ],
       "published": true
     },
@@ -46,15 +48,15 @@
       "id": "energy-infrastructure",
       "name": "Clean-energy infrastructure",
       "category": "Policy & market",
-      "status": "Emerging",
-      "score": 69,
-      "previousScore": 61,
+      "status": "Weakening",
+      "score": 53,
+      "previousScore": 69,
       "summary": "Access to affordable low-carbon electricity, hydrogen and grid capacity is becoming a gating factor for furnace transitions.",
       "whyLabel": "Industry-wide evidence consistently names energy price, electricity availability and infrastructure as deployment constraints. The theme is material but still shaped more by enabling conditions than completed projects.",
       "signalIds": [
-        "sig-feve-blueprint",
         "sig-furhy-aviles",
-        "sig-volta-year-one"
+        "sig-volta-year-one",
+        "sig-feve-blueprint"
       ],
       "published": true
     },
@@ -63,13 +65,14 @@
       "name": "Recycled-content measurement",
       "category": "Policy & market",
       "status": "Candidate",
-      "score": 48,
-      "previousScore": null,
+      "score": 46,
+      "previousScore": 48,
       "summary": "A common definition and calculation method for recycled content is emerging as a distinct policy and claims issue.",
       "whyLabel": "The topic has clear policy relevance but currently rests on too few independent evidence families to graduate beyond Candidate.",
       "signalIds": [
+        "sig-flat-glass-recycling-qa",
         "sig-recycled-content-definition",
-        "sig-flat-glass-recycling-qa"
+        "sig-f9ddf07f0d75"
       ],
       "published": true
     }
@@ -243,6 +246,96 @@
       },
       "published": true,
       "publicationMode": "automatic"
+    },
+    {
+      "id": "sig-f9ddf07f0d75",
+      "title": "Europe’s Energy-Intensive Industries regret EP Industry committee’s failure to tackle critical barriers to investment in the post-2030 EU ETS review - FEVE",
+      "publishedAt": "2026-11-19",
+      "organisation": "FEVE",
+      "region": "Europe",
+      "sourceType": "Official company release",
+      "sourceQuality": "Primary",
+      "confidence": "Medium-high",
+      "maturity": "Policy proposal",
+      "themeIds": [
+        "recycled-content-rules"
+      ],
+      "candidateTheme": "energy-infrastructure",
+      "evidenceFamily": "ep-itre-ets-review-2026",
+      "whatChanged": "Europe's energy-intensive industries expressed regret that the EP Industry, Research and Energy Committee failed to adopt its opinion on the post-2030 EU ETS review and address critical barriers to investment.",
+      "whyMatters": "The failure of the European Parliament's ITRE committee to adopt an opinion introduces regulatory ambiguity for long-cycle capital investments in European glass manufacturing. Without defined post-2030 EU ETS parameters—particularly concerning free allowance allocations, cross-sectoral correction factors, and benchmark designs—operators face unpredictable carbon compliance costs when evaluating multi-decade furnace decarbonisation projects.",
+      "practicalImplication": "Corporate planning and technical engineering teams must model furnace rebuild economics under wide carbon-cost scenarios, accounting for potential free-allowance contractions (cited up to 70% by 2040 under CSCF estimates) while awaiting clarity on reinvestment funding and export protection mechanisms.",
+      "watchNext": "Subsequent legislative actions by the European Parliament plenary and the Environment (ENVI) Committee on the post-2030 EU ETS revision, including specific text on free allocation conditionality and CBAM export provisions.",
+      "fact": "On 19 November 2026, the Industry, Research and Energy (ITRE) Committee failed to adopt its opinion on the review of the EU Emissions Trading System (ETS).",
+      "interpretation": "This document represents trade association advocacy reacting to a legislative stalemate, not a finalized regulatory mandate or an operational milestone. While FEVE and energy-intensive industries highlight severe investment barriers and Commission projection figures, actual compliance obligations and benchmark thresholds remain unsettled pending full parliamentary and trilogue negotiations.",
+      "source": {
+        "title": "Europe’s Energy-Intensive Industries regret EP Industry committee’s failure to tackle critical barriers to investment in the post-2030 EU ETS review - FEVE",
+        "publisher": "feve.org",
+        "url": "https://feve.org/europes-energy-intensive-industries-regret-ep-industry-committees-failure-to-tackle-critical-barriers-to-investment-in-the-post-2030-eu-ets-review"
+      },
+      "contentHash": "c0e125ed899459c90f96f3a0884000f77a30e91465d6bec838f4f3544f57b580",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-90359c493d70",
+      "title": "Precision sorting with SUIBO AI glass sorting technology | GlassOnline.com - The World's Leading Glass Industry Website",
+      "publishedAt": "2026-12-04",
+      "organisation": "Guangzhou Suibo Technology (SUIBO)",
+      "region": "Global",
+      "sourceType": "Specialist media",
+      "sourceQuality": "Secondary",
+      "confidence": "High",
+      "maturity": "Operating industrial asset",
+      "themeIds": [
+        "closed-loop-recycling"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "suibo-ai-glass-sorting-tech-2026",
+      "whatChanged": "Guangzhou Suibo Technology (SUIBO) highlighted its CSORT AI Series optical sorting equipment utilizing deep-learning algorithms and 4K cameras to improve glass recycling accuracy, handling throughputs up to 20 tonnes per hour.",
+      "whyMatters": "Upgrading cullet optical sorting using AI algorithms and high-resolution imaging addresses critical batch contamination bottlenecks, particularly the difficult separation of coated (Low-E), smoked, and subtly discoloured flint glass, which directly dictates the maximum allowable cullet ratio in quality-sensitive melting operations.",
+      "practicalImplication": "Cullet processing and plant engineering teams assessing automated beneficiation lines can evaluate optical sorting capable of handling 8 to 50 mm wet or dry fractions at stated rates up to 20 tonnes per hour, but must verify how air-ejection yield losses and sensor degradation perform under heavy dust and abrasive operating conditions.",
+      "watchNext": "Independent operational data, third-party validation reports, or referenced industrial deployments documenting sustained recovery rates, purity percentages, and maintenance downtimes under continuous high-volume cullet processing.",
+      "fact": "The AI1800 and AI1200 models support both wet and dry glass processing, with reference throughputs of up to 20 tonnes per hour and 15 tonnes per hour, respectively.",
+      "interpretation": "This information reflects equipment manufacturer promotional specifications published via trade media rather than audited operating data. While deep-learning classification and 4K optical systems represent a logical progression over legacy sensor arrays, claims of sorting accuracy across challenging streams like Low-E glass remain vendor assertions until validated in sustained industrial environments.",
+      "source": {
+        "title": "Precision sorting with SUIBO AI glass sorting technology | GlassOnline.com - The World's Leading Glass Industry Website",
+        "publisher": "glassonline.com",
+        "url": "https://www.glassonline.com/134407-2"
+      },
+      "contentHash": "379228e6d8ae986e612f61b388da0ddde9b96b64732532f5c3ea2bae05c60863",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-30660875fcf3",
+      "title": "AGC Glass Europe: glass recycling collaboration at Jambes site | GlassOnline.com - The World's Leading Glass Industry Website",
+      "publishedAt": "2026-12-03",
+      "organisation": "AGC Glass Europe",
+      "region": "Belgium",
+      "sourceType": "Specialist media",
+      "sourceQuality": "Secondary",
+      "confidence": "High",
+      "maturity": "Pilot",
+      "themeIds": [
+        "closed-loop-recycling"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "agc-glass-europe-jambes-recycling-2026",
+      "whatChanged": "AGC Glass Europe collaborated on a renovation project at the Jambes site in Belgium involving 112 apartments, where windows are dismantled on-site and glazing is manually separated to be sent directly to AGC's float furnaces.",
+      "whyMatters": "Post-consumer architectural glass rarely returns to float lines due to contamination risks from frames, sealants, and coatings, typically resulting in downcycling. This pilot tests a direct closed-loop return mechanism by executing manual on-site dismantling across a defined multi-unit renovation, addressing the cullet collection bottleneck that limits high-recycled-content flat glass production.",
+      "practicalImplication": "Procurement and furnace management teams must balance the high labor overhead of manual on-site dismantling against float furnace purity requirements. Strict inspection protocols are required at the furnace intake to verify that manual separation reliably excludes PVB, spacer materials, and structural adhesives prior to melting.",
+      "watchNext": "Confirmation of actual tonnage absorbed by AGC float furnaces, reported contamination or rejection rates for the delivered cullet, and economic assessments indicating whether this deconstruction model is viable without public framework subsidies like the PNRR.",
+      "fact": "At the Jambes, Belgium, renovation site involving 112 apartments, windows are carefully removed and dismantled on-site, with glazing manually separated to be sent directly to AGC's float furnaces.",
+      "interpretation": "The reported initiative is a pilot-scale operational demonstration across 112 residential units rather than a proven commercial sourcing pipeline. While it proves multi-stakeholder logistics across deconstruction and container logistics, manual separation is labor-intensive, and the source provides no empirical data on cullet yield, contamination levels, or comparative cost per ton.",
+      "source": {
+        "title": "AGC Glass Europe: glass recycling collaboration at Jambes site | GlassOnline.com - The World's Leading Glass Industry Website",
+        "publisher": "glassonline.com",
+        "url": "https://www.glassonline.com/agc-glass-europe-glass-recycling-collaboration-at-jambes-site"
+      },
+      "contentHash": "f1439008382994735c448042632fea9eef982f6562a1b0e55faa56dc4fbc2f64",
+      "publicationMode": "automatic",
+      "published": true
     }
   ],
   "watchlist": [
