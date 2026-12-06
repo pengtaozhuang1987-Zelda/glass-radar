@@ -5,15 +5,15 @@
     "asOf": "2026-12-06",
     "mode": "automated",
     "notice": "Signals, qualifying new themes and monthly intelligence are published automatically from public-source evidence.",
-    "lastPipelineRun": "2026-12-06T19:43:48.988931+00:00"
+    "lastPipelineRun": "2026-12-06T20:20:44.330693+00:00"
   },
   "themes": [
     {
       "id": "electric-hybrid-melting",
       "name": "Electric & hybrid melting",
       "category": "Decarbonisation",
-      "status": "Emerging",
-      "score": 72,
+      "status": "Accelerating",
+      "score": 100,
       "previousScore": 72,
       "summary": "Pilot validation and announced industrial-scale projects are moving hybrid melting from demonstration toward deployment.",
       "whyLabel": "Multiple primary-source signals now cover a year of stable pilot operation, an operating hybrid insulation-glass furnace and a planned large flat-glass installation. Economics, grid capacity and project delivery remain open.",
@@ -21,7 +21,21 @@
         "sig-furhy-aviles",
         "sig-volta-year-one",
         "sig-feve-blueprint",
-        "sig-isover-etten-leur"
+        "sig-isover-etten-leur",
+        "sig-512766b92d3d",
+        "sig-2e0fa4ecc543",
+        "sig-edc08371ba10",
+        "sig-05ed202d3990",
+        "sig-28ea15f66a85",
+        "sig-bd70433e6562",
+        "sig-4f1ccd7ad062",
+        "sig-9bfbe488fea1",
+        "sig-e431bcdb5294",
+        "sig-5f95732b15d9",
+        "sig-8395d0963328",
+        "sig-0991dd8813af",
+        "sig-4d6a1d97e58e",
+        "sig-90c3277ba87d"
       ],
       "published": true
     },
@@ -29,8 +43,8 @@
       "id": "closed-loop-recycling",
       "name": "Closed-loop glass recycling",
       "category": "Circularity",
-      "status": "Mature",
-      "score": 86,
+      "status": "Accelerating",
+      "score": 100,
       "previousScore": 86,
       "summary": "Cullet is increasingly treated as both a circularity lever and an enabler of lower-energy melting, while collection quality remains the bottleneck.",
       "whyLabel": "Sector guidance now links cullet quality, recycled-content accounting, energy reduction and electrification. Evidence is strong on the need, but infrastructure and contamination constraints limit scale.",
@@ -41,7 +55,15 @@
         "sig-feve-blueprint",
         "sig-90359c493d70",
         "sig-30660875fcf3",
-        "sig-a7a3c005d977"
+        "sig-a7a3c005d977",
+        "sig-1a469213d407",
+        "sig-2e0fa4ecc543",
+        "sig-b266ed4a8ec1",
+        "sig-9dcce3b1561e",
+        "sig-4f1ccd7ad062",
+        "sig-9bfbe488fea1",
+        "sig-e431bcdb5294",
+        "sig-8395d0963328"
       ],
       "published": true
     },
@@ -49,15 +71,20 @@
       "id": "energy-infrastructure",
       "name": "Clean-energy infrastructure",
       "category": "Policy & market",
-      "status": "Emerging",
-      "score": 53,
+      "status": "Accelerating",
+      "score": 95,
       "previousScore": 53,
       "summary": "Access to affordable low-carbon electricity, hydrogen and grid capacity is becoming a gating factor for furnace transitions.",
       "whyLabel": "Industry-wide evidence consistently names energy price, electricity availability and infrastructure as deployment constraints. The theme is material but still shaped more by enabling conditions than completed projects.",
       "signalIds": [
         "sig-furhy-aviles",
         "sig-volta-year-one",
-        "sig-feve-blueprint"
+        "sig-feve-blueprint",
+        "sig-512766b92d3d",
+        "sig-edc08371ba10",
+        "sig-8395d0963328",
+        "sig-0991dd8813af",
+        "sig-90c3277ba87d"
       ],
       "published": true
     },
@@ -65,8 +92,8 @@
       "id": "recycled-content-rules",
       "name": "Recycled-content measurement",
       "category": "Policy & market",
-      "status": "Emerging",
-      "score": 72,
+      "status": "Accelerating",
+      "score": 80,
       "previousScore": 72,
       "summary": "A common definition and calculation method for recycled content is emerging as a distinct policy and claims issue.",
       "whyLabel": "The topic has clear policy relevance but currently rests on too few independent evidence families to graduate beyond Candidate.",
@@ -75,7 +102,9 @@
         "sig-recycled-content-definition",
         "sig-f9ddf07f0d75",
         "sig-50c66d2e211b",
-        "sig-2baeeb2a2f46"
+        "sig-2baeeb2a2f46",
+        "sig-398687e8ee9b",
+        "sig-36c50ac8e904"
       ],
       "published": true
     }
@@ -539,6 +568,586 @@
         "url": "https://www.agc.com/en/innovation/strategy/index.html"
       },
       "contentHash": "52f97799305b2258f7e63b518dc02fd959f9ac75935116d206834a52e2e10ed5",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-512766b92d3d",
+      "title": "Saint-Gobain and AGC to Build World's Largest Electric Furnace for Flat Glass, Cutting CO₂ Emissions by Up to 50%",
+      "publishedAt": "2026-12-06",
+      "organisation": "Saint-Gobain and AGC",
+      "region": "Spain",
+      "sourceType": "Official company release",
+      "sourceQuality": "Primary",
+      "confidence": "High",
+      "maturity": "Announcement",
+      "themeIds": [
+        "electric-hybrid-melting",
+        "energy-infrastructure"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "saint-gobain-agc-aviles-hybrid-furnace",
+      "whatChanged": "Saint-Gobain and AGC are partnering to build the world's largest hybrid electric furnace for flat glass at Saint-Gobain's Avilés plant in Spain, targeting 75% melting process electrification and a 50% cut in CO2 emissions.",
+      "whyMatters": "This joint project scales up electrification from a previous Czech pilot (VOLTA project) to industrial-scale flat glass production, proving that major competitors are combining resources and leveraging EU ETS Innovation Fund backing to de-risk high-capex decarbonization.",
+      "practicalImplication": "Procurement and technical teams should prepare for lower-carbon flat glass availability from Spain matching top international standards, backed by renewable power purchase agreements.",
+      "watchNext": "Confirmation of construction kickoff in January 2027 and adherence to the second half of 2027 production resumption schedule.",
+      "fact": "Construction of the FurHy project at the Avilés plant is scheduled to start in January 2027, with production resuming in the second half of 2027, avoiding approximately 80 kt CO2 eq emissions per year and saving about 265 GWh of natural gas annually.",
+      "interpretation": "This is an official corporate announcement backed by EU Innovation Fund financing, transitioning from a smaller pilot (VOLTA) to an industrial asset, but the operational performance metrics remain prospective until construction and commissioning are complete.",
+      "source": {
+        "title": "Saint-Gobain and AGC to Build World's Largest Electric Furnace for Flat Glass, Cutting CO₂ Emissions by Up to 50%",
+        "publisher": "glassonweb.com",
+        "url": "https://www.glassonweb.com/news/saint-gobain-and-agc-build-worlds-largest-electric-furnace-flat-glass-cutting-co2-emissions-50"
+      },
+      "contentHash": "07535767ec3c1d8b0ef2458417d0e031b8a658ec6f73fca4861adb6c0c2c2be5",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-398687e8ee9b",
+      "title": "The EU ETS reform must restore a business case for sustainable flat glass manufacturing in Europe - Glass for Europe",
+      "publishedAt": "2026-06-15",
+      "organisation": "Glass for Europe",
+      "region": "Europe",
+      "sourceType": "Industry association report",
+      "sourceQuality": "Primary",
+      "confidence": "High",
+      "maturity": "Policy proposal",
+      "themeIds": [
+        "recycled-content-rules"
+      ],
+      "candidateTheme": "recycled-content-and-ets-policy",
+      "evidenceFamily": "glass-for-europe-eu-ets-reform-2026",
+      "whatChanged": "Glass for Europe published a position paper outlining demands for the post-2030 EU ETS reform to maintain carbon leakage protection and free allocation for flat glass manufacturers, arguing that current decarbonisation technologies for a 76% reduction by 2040 do not yet exist.",
+      "whyMatters": "Policy frameworks governing carbon costs directly influence the economic viability and long-term capital investment cycles of continuous flat glass manufacturing in Europe.",
+      "practicalImplication": "European flat glass producers and sourcing teams must factor potential post-2030 EU ETS carbon cost structures and free allocation rules into long-term capital expenditure plans for furnace rebuilds.",
+      "watchNext": "Subsequent legislative proposals or amendments regarding the EU ETS post-2030 framework and inclusion or exclusion of flat glass in carbon leakage protection mechanisms.",
+      "fact": "Flat glass furnaces function in a continuous manner, without any possible interruption, typically for 16-20 years.",
+      "interpretation": "This is an industry lobbying position paper articulating requests for regulatory changes rather than proven industrial operating performance or finalized legislation.",
+      "source": {
+        "title": "The EU ETS reform must restore a business case for sustainable flat glass manufacturing in Europe - Glass for Europe",
+        "publisher": "glassforeurope.com",
+        "url": "https://glassforeurope.com/the-eu-ets-reform-must-restore-a-business-case-for-sustainable-flat-glass-manufacturing-in-europe"
+      },
+      "contentHash": "e18dcfdf2110f0c7b51238e10ff217ffb40936791f4dc6d2b734e23e7c71faa8",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-1a469213d407",
+      "title": "Mapping the flat glass value-chain: a material flow analysis and energy balance of UK production",
+      "publishedAt": "2026-12-06",
+      "organisation": "Glass Structures & Engineering",
+      "region": "UK",
+      "sourceType": "Research",
+      "sourceQuality": "Primary",
+      "confidence": "Medium-high",
+      "maturity": "Research",
+      "themeIds": [
+        "closed-loop-recycling"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "uk-flat-glass-mfa-2023",
+      "whatChanged": "A published material flow analysis and energy balance study of UK flat glass production quantified supply-chain inefficiencies and demonstrated that enhanced end-of-life flat glass collection and cullet reutilization could reduce annual value-chain emissions by up to 18.6%.",
+      "whyMatters": "Flat glass typically lacks the robust closed-loop collection infrastructure seen in container glass; quantifying the energy and GHG penalties of low flat glass cullet rates provides analytical justification for upcoming collection mandates and take-back schemes.",
+      "practicalImplication": "Sourcing teams and flat glass manufacturers face increasing pressure to establish dedicated end-of-life collection channels and secondary processing networks to capture furnace-ready cullet and lower melting energy intensity.",
+      "watchNext": "Introduction of supporting policy frameworks, business models, or take-back infrastructure for flat glass collection in the UK and broader European markets.",
+      "fact": "The reutilization of end-of-life flat glass as cullet in new production could reduce the annual emissions of the UK flat glass value-chain by up to 18.6%.",
+      "interpretation": "The findings represent a research-backed material flow model demonstrating theoretical emission reduction potentials rather than operational proof from a commercial trial.",
+      "source": {
+        "title": "Mapping the flat glass value-chain: a material flow analysis and energy balance of UK production",
+        "publisher": "glassonweb.com",
+        "url": "https://www.glassonweb.com/article/mapping-flat-glass-value-chain-material-flow-analysis-and-energy-balance-uk-production"
+      },
+      "contentHash": "48d271de85c2c4bcfe85f536c7d2246fb2b866240b633678fbb8f303fd106d4d",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-2e0fa4ecc543",
+      "title": "Re-Glass: Product Development Pathways for Post-Consumer Glass",
+      "publishedAt": "2026-12-06",
+      "organisation": "Enclos / SCI-Arc",
+      "region": "USA",
+      "sourceType": "Research",
+      "sourceQuality": "Primary",
+      "confidence": "Medium-high",
+      "maturity": "Research",
+      "themeIds": [
+        "electric-hybrid-melting",
+        "closed-loop-recycling"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "re-glass-igu-recycling-research-2024",
+      "whatChanged": "Researchers from Enclos and SCI-Arc published a study examining the technical and economic viability of recycling soda-lime glass from post-consumer insulated glass units (IGUs) by fusing architectural glass cullet into flat plates using electric kilns that operate at lower temperatures than standard float glass production.",
+      "whyMatters": "Exploring near-site electric kiln fusing for post-consumer architectural glass bypasses standard float line temperature constraints and contamination limits, offering an alternative circular pathway for mixed IGU cullet that would otherwise be downcycled or landfilled.",
+      "practicalImplication": "Material and technical teams should evaluate low-temperature electric fusing of mixed architectural cullet as a localized strategy to handle contaminated or un-sortable IGU glass waste streams outside traditional float furnace constraints.",
+      "watchNext": "Subsequent scaling trials or commercial adoption of near-site electric-kiln flat plate production from architectural glass cullet.",
+      "fact": "The research examines recycling post-consumer IGU soda-lime glass and mixing architectural glass cullet to fuse them into flat plates using electric kilns operating below standard float glass melting temperatures (traditionally approximately 1500°C).",
+      "interpretation": "Academic and industry-collaborative research paper detailing a technical exploration and feasibility assessment rather than an operating industrial plant or commercial supply contract.",
+      "source": {
+        "title": "Re-Glass: Product Development Pathways for Post-Consumer Glass",
+        "publisher": "glassonweb.com",
+        "url": "https://www.glassonweb.com/article/re-glass-product-development-pathways-post-consumer-glass"
+      },
+      "contentHash": "293433fdda28f445614b87606f2dbbb53d902450aa950ada6f6184664c5f020e",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-edc08371ba10",
+      "title": "Saint Gobain and AGC to Build Highly Electrified Flat Glass Furnace in Spain",
+      "publishedAt": "2026-08-18",
+      "organisation": "Saint-Gobain and AGC Glass Europe",
+      "region": "Spain",
+      "sourceType": "Specialist media",
+      "sourceQuality": "Secondary",
+      "confidence": "High",
+      "maturity": "Announcement",
+      "themeIds": [
+        "electric-hybrid-melting",
+        "energy-infrastructure"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "saint-gobain-agc-furhy-spain-furnace",
+      "whatChanged": "Saint-Gobain and AGC Glass Europe announced a partnership to build the FurHy project, a large-scale highly electrified hybrid flat glass melting furnace at Saint-Gobain's plant in Avilés, Spain, achieving an electrification rate of approximately 75 percent.",
+      "whyMatters": "This represents a major scale-up in hybrid electric melting for flat glass, moving from pilot scale (VOLTA project) to industrial production scale with significant carbon and gas reduction metrics.",
+      "practicalImplication": "Technical and engineering teams should monitor the engineering specifications and integration of 75 percent electrical melting in flat glass tanks, while sourcing teams evaluate regional renewable power availability.",
+      "watchNext": "Start of construction in January 2027 and subsequent operational milestones in the second half of 2027.",
+      "fact": "Construction is scheduled to begin in January 2027, with flat glass production expected to resume during the second half of 2027, reducing emissions by approximately 80,000 tonnes of CO2 equivalent per year and natural gas consumption by approximately 265 GWh annually.",
+      "interpretation": "This is a corporate announcement of a planned investment and technological partnership; actual operational performance and emission reductions remain to be proven upon commissioning.",
+      "source": {
+        "title": "Saint Gobain and AGC to Build Highly Electrified Flat Glass Furnace in Spain",
+        "publisher": "glassglobal.com",
+        "url": "https://www.glassglobal.com/news/saint-gobain-and-agc-to-build-highly-electrified-flat-glass-furnace-in-spain-35249.html"
+      },
+      "contentHash": "9bbdc67ded21efb3aebf841ab2a8c1c253fd16e0b406ba1c829ea3f5a10efcaf",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-05ed202d3990",
+      "title": "Saint-Gobain and AGC partner to innovate with large-scale highly electrified furnace to cut CO₂ emissions from flat glass production | AGC Glass Europe",
+      "publishedAt": "2026-12-02",
+      "organisation": "Saint-Gobain and AGC",
+      "region": "Spain",
+      "sourceType": "Official company release",
+      "sourceQuality": "Primary",
+      "confidence": "High",
+      "maturity": "Announcement",
+      "themeIds": [
+        "electric-hybrid-melting"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "saint-gobain-agc-furhy-project-aviles",
+      "whatChanged": "Saint-Gobain and AGC announced a technological partnership to build and operate a large-scale hybrid highly electrified flat glass furnace at Saint-Gobain's plant in Avilés, Spain.",
+      "whyMatters": "Scaling electrification up to 75% on a large flat glass furnace represents a major threshold test for sector decarbonization, moving beyond smaller pilot projects like VOLTA to industrial-scale implementation supported by the EU Innovation Fund.",
+      "practicalImplication": "Procurement and technical teams should monitor the Avilés project timeline as a leading indicator for the commercial availability and performance consistency of high-electrification, lower-carbon architectural flat glass.",
+      "watchNext": "Groundbreaking and construction start scheduled for January 2027, followed by production resumption in the second half of 2027.",
+      "fact": "The hybrid furnace aims to achieve 75% electrification of the melting process, reduce direct CO2 emissions by approximately 80 kt CO2eq per year (~50% reduction vs. conventional gas), save ~265 GWh of natural gas annually, with construction starting in January 2027 and production resuming in the second half of 2027.",
+      "interpretation": "This is a corporate announcement detailing planned engineering, timeline, and projected performance metrics backed by EU ETS Innovation Fund support; physical operating performance and actual emission reductions remain to be proven upon commissioning.",
+      "source": {
+        "title": "Saint-Gobain and AGC partner to innovate with large-scale highly electrified furnace to cut CO₂ emissions from flat glass production | AGC Glass Europe",
+        "publisher": "agc-glass.eu",
+        "url": "https://www.agc-glass.eu/en/news/news/saint-gobain-and-agc-partner-innovate-large-scale-highly-electrified-furnace"
+      },
+      "contentHash": "025918a8eb4d817e3fb7b6675e6d2fe263b3ffa499b368e3e5e62a28ba522c5a",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-28ea15f66a85",
+      "title": "AGC Glass Europe and Saint-Gobain Launch Large-Scale Hybrid Furnace Project to Help Decarbonize Flat Glass Production ï½ News ï½ AGC",
+      "publishedAt": "2026-12-04",
+      "organisation": "AGC Glass Europe / Saint-Gobain",
+      "region": "Europe",
+      "sourceType": "Official company release",
+      "sourceQuality": "Primary",
+      "confidence": "High",
+      "maturity": "Announcement",
+      "themeIds": [
+        "electric-hybrid-melting"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "agc-saint-gobain-hybrid-furnace-aviles",
+      "whatChanged": "AGC Glass Europe and Saint-Gobain are collaborating on a large-scale hybrid furnace project at Saint-Gobain's flat glass plant in Avilés, Spain, following the VOLTA electrification demonstration project.",
+      "whyMatters": "This project represents a tangible scale-up from pilot-scale electrification (the VOLTA project) to a large-scale industrial hybrid melting asset for flat glass, leveraging EU ETS Innovation Fund co-funding.",
+      "practicalImplication": "Flat glass technical and engineering teams should monitor the Avilés project timeline for insights into hybrid melting performance, refractory wear, and electrical boost integration at scale.",
+      "watchNext": "Start of construction in January 2027 and subsequent operational commencement in the second half of 2027.",
+      "fact": "Construction of the hybrid furnace in Avilés, Spain, is scheduled to begin in January 2027, with production expected to start in the second half of 2027.",
+      "interpretation": "This is a corporate announcement of a planned installation backed by EU funding; actual operational performance and emission reductions remain to be proven once the furnace comes online.",
+      "source": {
+        "title": "AGC Glass Europe and Saint-Gobain Launch Large-Scale Hybrid Furnace Project to Help Decarbonize Flat Glass Production ï½ News ï½ AGC",
+        "publisher": "agc.com",
+        "url": "https://www.agc.com/en/news/detail/1212108_2814.html"
+      },
+      "contentHash": "76a28870f75e2d9d51c8baccb40074e08c48321797c1be767877ce13a93dc0ac",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-b266ed4a8ec1",
+      "title": "Recycling | AGC Glass Europe",
+      "publishedAt": "2026-12-03",
+      "organisation": "AGC Glass Europe",
+      "region": "Europe",
+      "sourceType": "Official company release",
+      "sourceQuality": "Primary",
+      "confidence": "High",
+      "maturity": "Operating industrial asset",
+      "themeIds": [
+        "closed-loop-recycling"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "agc-glass-europe-cullet-recycling-2026",
+      "whatChanged": "AGC Glass Europe detailed its operating performance and strategic targets for flat-to-flat closed-loop glass recycling, reporting 750,000 tonnes of cullet recycled in 2025 and targeting a 50% cullet ratio by 2030.",
+      "whyMatters": "Scaling flat-to-flat closed-loop recycling is essential for flat glass manufacturers to reduce direct furnace energy intensity and decarbonate float glass production via reduced virgin material use and lower decarbonation emissions.",
+      "practicalImplication": "Sourcing and procurement teams must integrate pre- and post-consumer high-purity cullet streams, while technical teams need to manage stringent contaminant thresholds to safely handle higher cullet ratios in float furnaces.",
+      "watchNext": "Milestones toward the 2030 target, expansion of the AGC Recycle Glass network, and scaling of partnerships with sorting providers and EPR schemes such as Valobat and Vlakglas Recycling Nederland.",
+      "fact": "In 2025, AGC Glass Europe recycled around 750,000 tonnes of cullet, which saved 900,000 tonnes of raw materials and avoided 500,000 tonnes of CO2 emissions, with a goal to increase the average cullet ratio to 50% by 2030.",
+      "interpretation": "The reported tonnages represent company-stated operational metrics and targets within their sustainability roadmap rather than independently audited performance, though they illustrate established industrial collection and remelting activities.",
+      "source": {
+        "title": "Recycling | AGC Glass Europe",
+        "publisher": "agc-glass.eu",
+        "url": "https://www.agc-glass.eu/fr/node/186"
+      },
+      "contentHash": "9de99f67b1ee018b1e87d48f4e263cf95d27c1355be82ec7917e6c39f7d4333b",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-9dcce3b1561e",
+      "title": "Glass for Europe published a Q&A on the fundamentals of flat glass recycling",
+      "publishedAt": "2026-12-06",
+      "organisation": "Glass for Europe",
+      "region": "Europe",
+      "sourceType": "Specialist media",
+      "sourceQuality": "Secondary",
+      "confidence": "High",
+      "maturity": "Policy proposal",
+      "themeIds": [
+        "closed-loop-recycling"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "glass-for-europe-qa-flat-glass-recycling-2026",
+      "whatChanged": "Glass for Europe published a Q&A document on the fundamentals of flat glass recycling ahead of the upcoming EU Circular Economy Act.",
+      "whyMatters": "Highlights industry efforts to shape European regulatory frameworks concerning secondary raw materials and closed-loop recycling for flat glass.",
+      "practicalImplication": "Sourcing and technical teams should monitor upcoming Circular Economy Act measures that may establish new standards for flat glass cullet quality and recycling.",
+      "watchNext": "Publication and specific terms of the European Commission's upcoming Circular Economy Act.",
+      "fact": "Glass for Europe published the Q&A on 30 September 2026 addressing closed-loop recycling and cullet quality for flat glass production.",
+      "interpretation": "This is an industry association publication and advocacy document rather than proven operating performance or regulatory mandate.",
+      "source": {
+        "title": "Glass for Europe published a Q&A on the fundamentals of flat glass recycling",
+        "publisher": "glassonweb.com",
+        "url": "https://www.glassonweb.com/news/glass-europe-published-qa-fundamentals-flat-glass-recycling"
+      },
+      "contentHash": "993a0106c3c0a007af09dda0bf85b58af27d9c998d22fba5afce570a41ec8b32",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-bd70433e6562",
+      "title": "AGC and Saint-Gobain Partner for the Decarbonization of Flat Glass Manufacturing | AGC Glass Europe",
+      "publishedAt": "2026-12-02",
+      "organisation": "AGC Glass Europe and Saint-Gobain",
+      "region": "Czech Republic / Europe",
+      "sourceType": "Official company release",
+      "sourceQuality": "Primary",
+      "confidence": "High",
+      "maturity": "Pilot",
+      "themeIds": [
+        "electric-hybrid-melting"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "agc-saint-gobain-barevka-hybrid-melter",
+      "whatChanged": "AGC and Saint-Gobain partnered to co-design a pilot flat glass production line at AGC's Barevka plant in the Czech Republic, targeting 50% electrification and 50% oxygen/gas firing.",
+      "whyMatters": "Collaborations between major flat glass competitors signal a shared technological shift toward hybrid electric melting to overcome the technical barriers of high-temperature electrical boosting in float and patterned furnaces.",
+      "practicalImplication": "Technical and procurement teams should monitor the operational performance of this 50% electrified hybrid melter as a benchmark for scaling low-carbon flat glass manufacturing capacity in Europe.",
+      "watchNext": "Operational launch and performance verification of the Barevka hybrid line targeted for the second half of 2024.",
+      "fact": "AGC's patterned glass production line in Barevka, Czech Republic, is being entirely refurbished into a line that targets to be 50% electrified and 50% fired by a combination of oxygen and gas, expected to be implemented for operational success by the second half of 2024.",
+      "interpretation": "This is a joint corporate announcement outlining a pilot R&D project; operating performance and actual emission reductions remain to be proven upon commissioning.",
+      "source": {
+        "title": "AGC and Saint-Gobain Partner for the Decarbonization of Flat Glass Manufacturing | AGC Glass Europe",
+        "publisher": "agc-glass.eu",
+        "url": "https://www.agc-glass.eu/en/news/press-release/agc-and-saint-gobain-partner-decarbonization-flat-glass-manufacturing"
+      },
+      "contentHash": "d36d858c81ca39e62e3ff3b8c3499b4bc547ebe6d8a1b9661151bce2adfb78a8",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-4f1ccd7ad062",
+      "title": "Design of a hybrid mid-sized pilot furnace for flat glass (Volta project) | AGC Glass Europe",
+      "publishedAt": "2026-12-02",
+      "organisation": "AGC Glass Europe / Saint-Gobain",
+      "region": "Czech Republic / Europe",
+      "sourceType": "Official company release",
+      "sourceQuality": "Primary",
+      "confidence": "High",
+      "maturity": "Operating industrial asset",
+      "themeIds": [
+        "electric-hybrid-melting",
+        "closed-loop-recycling"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "volta-project-agc-saint-gobain",
+      "whatChanged": "AGC Glass Europe and Saint-Gobain completed one full year of continuous industrial-scale operation of the VOLTA pilot hybrid flat glass furnace at the Barevka plant in the Czech Republic, achieving a 50% electrification rate combined with oxy-gas combustion and up to 88% cullet utilization.",
+      "whyMatters": "This marks one of the first proven industrial-scale demonstrations of a 50% electrified hybrid flat glass melting furnace maintaining commercial float/patterned quality standards, providing empirical validation for scaling the technology to larger 600-800 tonnes/day float lines.",
+      "practicalImplication": "Flat glass technical and sourcing teams can view hybrid electric-oxy-gas melting as a viable, tested pathway for brownfield retrofits, though economic optimization between electricity and gas pricing remains a crucial operational variable.",
+      "watchNext": "Announcements regarding engineering design, investment decisions, or construction kickoff for larger industrial-scale (600-800 tonnes daily) float glass furnaces replicating the VOLTA technology.",
+      "fact": "The VOLTA pilot furnace completed one full year of continuous operation since its start-up in early 2025 (inaugurated on 12 February 2025), delivering a 66% reduction in fossil fuel consumption and a 71% reduction in Scope 1+3 CO₂ emissions compared to the reference scenario while operating with up to 88% cullet use.",
+      "interpretation": "The reported 71% emission reduction and successful one-year run represent statements from an official company release detailing an operating industrial asset rather than independent third-party audit data, but they confirm physical start-up and ongoing stable production at the Barevka pilot scale.",
+      "source": {
+        "title": "Design of a hybrid mid-sized pilot furnace for flat glass (Volta project) | AGC Glass Europe",
+        "publisher": "agc-glass.eu",
+        "url": "https://www.agc-glass.eu/en/sustainability/hybrid-mid-sized-pilot-furnace-for-flat-glass"
+      },
+      "contentHash": "891725695e9ebdd2e173498bf9d29d2c5314ce08d9ee742d57541ed42566b2dc",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-9bfbe488fea1",
+      "title": "Glass packaging: Three major hybrid furnace projects in 2026 for OI, Verallia, and Verescence",
+      "publishedAt": "2026-03-22",
+      "organisation": "Glassglobal / FEVE / Federation of Glass Industries",
+      "region": "Europe / France",
+      "sourceType": "Specialist media",
+      "sourceQuality": "Secondary",
+      "confidence": "High",
+      "maturity": "Announcement",
+      "themeIds": [
+        "electric-hybrid-melting",
+        "closed-loop-recycling"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "feve-france-three-hybrid-furnaces-2026",
+      "whatChanged": "Three major container and tableware/flaconnage glassmakers (O-I Glass, Verallia, and Verescence) have announced large-scale investments totaling €145 million to construct and commission highly electrified hybrid furnaces in France by 2026.",
+      "whyMatters": "Demonstrates the accelerated commercial deployment of hybrid melting technology in European container and speciality glass packaging as part of the sector's broader strategy to achieve carbon neutrality by 2050.",
+      "practicalImplication": "Procurement and technical teams should monitor the scaling of hybrid melting assets, which alter electricity demand profiles and dependence on low-carbon electricity grids while maintaining high recycled cullet ratios.",
+      "watchNext": "Physical groundbreakings, equipment supplier contracts, and actual commissioning dates for the O-I Veauche, Verallia Saint-Romain-le-Puy, and Verescence Mers-les-Bains hybrid furnaces through 2026.",
+      "fact": "O-I Glass will invest €60 million in its Veauche plant, Verallia will invest €60 million in its Saint-Romain-le-Puy plant, and Verescence will invest €25 million in its Mers-les-Bains plant for hybrid furnaces starting up in 2026.",
+      "interpretation": "Announcements represent planned industrial capital investments backed by industry association reporting (FEVE and Federation of Glass Industries), but actual operational performance, energy efficiency, and emission reduction percentages (claimed at 60-70%) remain to be proven upon commissioning.",
+      "source": {
+        "title": "Glass packaging: Three major hybrid furnace projects in 2026 for OI, Verallia, and Verescence",
+        "publisher": "glassglobal.com",
+        "url": "https://www.glassglobal.com/news/glass-packaging-three-major-hybrid-furnace-projects-in-2026-for-oi-verallia-and-verescence-34804.html"
+      },
+      "contentHash": "21b771bf19184ae553c07e93c3c79f1c6e0b709e5a509bd636fbfbc52f8be39f",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-e431bcdb5294",
+      "title": "Project 'Eco2Furnace' receives funding commitment",
+      "publishedAt": "2026-08-13",
+      "organisation": "Wiegand-Glas",
+      "region": "Germany",
+      "sourceType": "Specialist media",
+      "sourceQuality": "Secondary",
+      "confidence": "High",
+      "maturity": "Announcement",
+      "themeIds": [
+        "electric-hybrid-melting",
+        "closed-loop-recycling"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "eco2furnace-funding-wiegand-glas",
+      "whatChanged": "Wiegand-Glas received public funding under the German Federal Fund for Industry and Climate Action (BIK) program for the 'Eco2Furnace' project to build Germany's first hybrid melting furnace at its Steinbach am Wald glassworks.",
+      "whyMatters": "This project represents a major capital-backed attempt in Europe to scale hybrid melting and high-cullet ratios simultaneously in container glass production, serving as a leading indicator for industrial decarbonization feasibility.",
+      "practicalImplication": "Technical and sourcing teams should monitor this project as a benchmark for high-cullet (90%) furnace operability and high-share electric boosting (70%) performance in large-scale industrial container glass manufacturing.",
+      "watchNext": "Groundbreaking milestones, equipment installation phases, and operational startup reports ahead of the June 30, 2029 project completion date.",
+      "fact": "The hybrid melting furnace 15W4 will use Oxy-Fuel technology and up to 70 percent electric power input, producing up to 420 tons of green glass per day with approximately 90 percent recycled glass content, aiming to avoid about 17,400 tons of CO2 emissions annually over a project timeline from December 1, 2025, to June 30, 2029.",
+      "interpretation": "The text documents a funding commitment and corporate announcement for a pilot asset rather than proven operating performance; actual emissions reductions and technical stability remain to be demonstrated once the furnace is commissioned and operational.",
+      "source": {
+        "title": "Project 'Eco2Furnace' receives funding commitment",
+        "publisher": "glassglobal.com",
+        "url": "https://www.glassglobal.com/news/project-eco2furnace-receives-funding-commitment-35240.html"
+      },
+      "contentHash": "51e209fa133e688250c7ca745d01907571656bd3070bf47f13006488daa5cc37",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-5f95732b15d9",
+      "title": "Verallia inaugurates first hybrid furnace in Zaragoza to advance decarbonization strategy",
+      "publishedAt": "2026-04-22",
+      "organisation": "Verallia",
+      "region": "Spain",
+      "sourceType": "Specialist media",
+      "sourceQuality": "Secondary",
+      "confidence": "High",
+      "maturity": "Operating industrial asset",
+      "themeIds": [
+        "electric-hybrid-melting"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "verallia-zaragoza-hybrid-furnace-inauguration",
+      "whatChanged": "Verallia inaugurated its first hybrid glass furnace at its Zaragoza plant in Spain, developed in partnership with furnace supplier Sorg with an investment of around EUR 63 million.",
+      "whyMatters": "Demonstrates the physical deployment of large-scale industrial hybrid melting technology combining high shares of renewable electricity with fossil/biofuel backup, validating supplier technology readiness (Sorg) in commercial container glass production.",
+      "practicalImplication": "Procurement teams in beverage packaging can source lower-carbon glass containers with up to 50-60 percent lower Scopes 1 and 2 emissions from the Zaragoza facility.",
+      "watchNext": "Independent verification of sustained 50 to 60 percent CO2 emission reductions and performance stability under continuous commercial operation at the Zaragoza plant.",
+      "fact": "The new hybrid furnace combines approximately 70 percent renewable electricity with 30 percent natural gas or biofuel and is expected to reduce CO2 emissions by around 50 percent (Scopes 1 and 2), with potential up to 60 percent.",
+      "interpretation": "This is a corporate inauguration announcement of a completed capital project representing a physical operating industrial asset, though actual long-term emission reduction performance and energy mix stability under full commercial load remain to be verified by operational data.",
+      "source": {
+        "title": "Verallia inaugurates first hybrid furnace in Zaragoza to advance decarbonization strategy",
+        "publisher": "pt.glassglobal.com",
+        "url": "https://pt.glassglobal.com/news/verallia-inaugurates-first-hybrid-furnace-in-zaragoza-to-advance-decarbonization-strategy-34909.html"
+      },
+      "contentHash": "686710a25b14a7715ffb0601408a84e70f2cd24765522b13f06aa4a963a4ef75",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-8395d0963328",
+      "title": "Sustainability Update 2026 | AGC Glass Europe",
+      "publishedAt": "2026-12-02",
+      "organisation": "AGC Glass Europe",
+      "region": "Europe",
+      "sourceType": "Official company release",
+      "sourceQuality": "Primary",
+      "confidence": "High",
+      "maturity": "Operating industrial asset",
+      "themeIds": [
+        "electric-hybrid-melting",
+        "closed-loop-recycling",
+        "energy-infrastructure"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "agc-glass-europe-sustainability-update-2026",
+      "whatChanged": "AGC Glass Europe published its 2025 sustainability metrics and progress report, detailing one full year of industrial-scale operation for the VOLTA hybrid melting pilot furnace, reaching a 2025 carbon footprint of 2.4 million tonnes of CO2eq, covering 65% of electricity consumption with low-carbon sources, and recycling approximately 750,000 tonnes of cullet.",
+      "whyMatters": "The completion of one full year of industrial-scale operation for the VOLTA hybrid melting pilot furnace provides rare public performance data validating high-share electric melting (50% electricity, 88% cullet) in flat glass manufacturing, proving that significant fossil fuel (66% reduction) and Scope 1+3 emissions cuts are technically feasible at scale.",
+      "practicalImplication": "Procurement and technical teams can benchmark low-carbon flat glass availability (4.8 kg CO2 eq./m² for 4mm with >60% recycled content) and anticipate broader commercial adoption of hybrid melting technologies as pilot results translate into standard float line engineering designs.",
+      "watchNext": "Independent verification of commercial-scale replication or conversion of standard flat glass furnaces following the VOLTA pilot validation, alongside further roll-out of the Seignbouse photovoltaic installation and automotive windshield flat-to-flat recycling collaborations.",
+      "fact": "In 2025, AGC Glass Europe recycled about 750,000 tonnes of cullet, saving about 900,000 tonnes of raw materials and about 500,000 tonnes of CO2 emissions, while the VOLTA pilot furnace achieved 50% electricity share and an 88% cullet ratio resulting in a 71% reduction in Scope 1+3 CO2 emissions vs reference.",
+      "interpretation": "While framed as a corporate sustainability update, the disclosure includes specific operational milestones from a heavily monitored EU Innovation Fund pilot project (VOLTA), offering empirical validation of hybrid melting performance rather than a mere forward-looking promise.",
+      "source": {
+        "title": "Sustainability Update 2026 | AGC Glass Europe",
+        "publisher": "agc-glass.eu",
+        "url": "https://www.agc-glass.eu/en/news/news/sustainability-update-2026"
+      },
+      "contentHash": "adee6d9b950ed2d2f7f6e535bde3bd075c0b787a020a576e6bf7d89115b9bacf",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-0991dd8813af",
+      "title": "Leading the Way in Decarbonization with an Innovative Hybrid Glass Furnace",
+      "publishedAt": "2024-12-11",
+      "organisation": "Hrastnik1860",
+      "region": "Slovenia",
+      "sourceType": "Specialist media",
+      "sourceQuality": "Secondary",
+      "confidence": "High",
+      "maturity": "Announcement",
+      "themeIds": [
+        "electric-hybrid-melting",
+        "energy-infrastructure"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "hrastnik1860-bear-hybrid-furnace-2024",
+      "whatChanged": "Hrastnik1860 introduced the BEAR project, featuring a hybrid end-fired regenerative glass furnace designed to utilize up to 40% electricity for its heat supply and reduce natural gas consumption by up to 50% compared to Best Available Technologies.",
+      "whyMatters": "Demonstrates the scaling of industrial hybrid melting (up to 40% electrification) supported by EU Innovation Fund financing, combining furnace electrification with local photovoltaic power and energy storage integration.",
+      "practicalImplication": "Engineering and sourcing teams should monitor how regenerative end-fired furnace designs handle increased electrical boost up to 40% and how they integrate with local renewable microgrids and storage.",
+      "watchNext": "Physical installation progress of the BEAR project hybrid furnace and subsequent operational commissioning data validating the claimed 40% electricity share and 50% natural gas reduction.",
+      "fact": "The BEAR project has an investment value of €3,730,000, with 60% financed by the EU Innovation Fund, aiming to prevent more than 100,000 tonnes of CO2 equivalent emissions over the next decade.",
+      "interpretation": "The text represents an official corporate project introduction and announcement regarding a co-funded EU Innovation Fund project. Actual operating performance, energy savings, and emission reductions remain to be proven upon installation and long-term industrial operation.",
+      "source": {
+        "title": "Leading the Way in Decarbonization with an Innovative Hybrid Glass Furnace",
+        "publisher": "pt.glassglobal.com",
+        "url": "https://pt.glassglobal.com/news/leading-the-way-in-decarbonization-with-an-innovative-hybrid-glass-furnace-33836.html"
+      },
+      "contentHash": "0c114b38c2ecb85fa42b19544992e20ee322c9704e668c2bce285d1e6fc4c148",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-4d6a1d97e58e",
+      "title": "AGC Glass Europe Announces Inauguration of New Flat Glass Production Line with Reduced Carbon Footprint ï½ News ï½ AGC",
+      "publishedAt": "2026-12-04",
+      "organisation": "AGC Glass Europe",
+      "region": "Europe",
+      "sourceType": "Official company release",
+      "sourceQuality": "Primary",
+      "confidence": "High",
+      "maturity": "Pilot",
+      "themeIds": [
+        "electric-hybrid-melting"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "agc-saint-gobain-volta-project-inauguration",
+      "whatChanged": "AGC Glass Europe inaugurated a refurbished flat glass production line featuring reduced carbon footprint at the Barevka plant in Teplice, implementing the Volta R&D project pilot furnace developed in collaboration with Saint-Gobain and supported by the EU Innovation Fund.",
+      "whyMatters": "The commercial-scale or pilot deployment of hybrid melting technology for flat glass—historically difficult to electrify due to high pull rates and quality requirements—represents a critical validation step for decarbonizing primary architectural glass production.",
+      "practicalImplication": "Engineering and sourcing teams should monitor the thermal stability, optical quality, and batch chemistry constraints of hybrid-melted architectural float glass as volumes from the Volta pilot scale up.",
+      "watchNext": "Independent verification of energy mix, emission reductions, and commercial product availability from the Teplice pilot furnace.",
+      "fact": "The refurbished flat glass production line at the AGC Barevka plant in Teplice started operating in February 2025 as part of the Volta R&D Project.",
+      "interpretation": "Announced as a successfully inaugurated pilot facility backed by the EU Innovation Fund, demonstrating operational status at pilot scale rather than just a conceptual study.",
+      "source": {
+        "title": "AGC Glass Europe Announces Inauguration of New Flat Glass Production Line with Reduced Carbon Footprint ï½ News ï½ AGC",
+        "publisher": "agc.com",
+        "url": "https://www.agc.com/en/news/detail/1208657_2814.html"
+      },
+      "contentHash": "b9ab7c05ebebcb796b8f05cd0de1452a496783bf6bf4fb6003f0998baff41808",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-90c3277ba87d",
+      "title": "FEVE shares its position on grid charges and electricity taxation - FEVE",
+      "publishedAt": "2026-10-27",
+      "organisation": "The European Container Glass Federation (FEVE)",
+      "region": "Europe",
+      "sourceType": "Official company release",
+      "sourceQuality": "Primary",
+      "confidence": "High",
+      "maturity": "Policy proposal",
+      "themeIds": [
+        "electric-hybrid-melting",
+        "energy-infrastructure"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "feve-grid-charges-electricity-taxation-2026",
+      "whatChanged": "FEVE published its four key recommendations on the European Commission's proposal to amend Regulation (EU) 2019/943, urging capped network tariffs for energy-intensive industries between 0 and 1.2 EUR/MWh, tax parity between electricity and natural gas, and measures to curb speculative grid connection requests.",
+      "whyMatters": "Electrification and hybrid melting transitions in the container glass sector depend heavily on operating cost competitiveness between electricity and natural gas, as well as secure, affordable grid connection infrastructure.",
+      "practicalImplication": "Procurement and technical teams planning furnace electrification must account for regional electricity tax structures and grid tariff uncertainties when evaluating the total cost of ownership for hybrid or electric melting technologies.",
+      "watchNext": "Adoption outcomes of Regulation (EU) 2019/943 co-legislation amendments regarding Article 18 network charge caps and electricity tax provisions across EU Member States.",
+      "fact": "The European container glass industry represents over 140 production sites across 19 EU Member States and supports 125,000 direct and indirect jobs, with exports worth over €140 billion or 6.1% of total EU exports.",
+      "interpretation": "This is an industry advocacy position statement detailing policy recommendations rather than proven operating changes or finalized regulatory mandates.",
+      "source": {
+        "title": "FEVE shares its position on grid charges and electricity taxation - FEVE",
+        "publisher": "feve.org",
+        "url": "https://feve.org/feve-shares-its-position-on-grid-charges-and-electricity-taxation"
+      },
+      "contentHash": "843a0a7285b4e339616cf912d6e88a20bb016a4cadb591690e313af46fbbbf90",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-36c50ac8e904",
+      "title": "European container glass industry welcomes Simplification efforts but concerns remain on packaging minimisation rules - FEVE",
+      "publishedAt": "2025-12-11",
+      "organisation": "FEVE (European Container Glass Federation)",
+      "region": "Europe",
+      "sourceType": "Official company release",
+      "sourceQuality": "Primary",
+      "confidence": "Medium-high",
+      "maturity": "Policy proposal",
+      "themeIds": [
+        "recycled-content-rules"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "feve-environmental-omnibus-ppwr-2025-12",
+      "whatChanged": "FEVE welcomed the EU's Environmental Omnibus and Grids Package for easing procedural and permitting requirements, but expressed concern that packaging minimisation rules in the PPWR still lack technical adjustments for distinctive glass shapes and brand recognition.",
+      "whyMatters": "Regulatory definitions of essential design elements directly dictate whether premium, distinctive container glass formats remain legally viable under European packaging laws, impacting brand differentiation and circular economy compliance.",
+      "practicalImplication": "Packaging design and legal compliance teams must monitor upcoming CEN standardisation processes and EU policy engagements regarding the PPWR to ensure bottle geometries meet emerging proportionality criteria.",
+      "watchNext": "Subsequent CEN standardisation drafts and EU policy updates regarding PPWR implementation and packaging minimisation criteria.",
+      "fact": "FEVE published its official position on the Environmental Omnibus and Grids Package on 11 December 2025.",
+      "interpretation": "Represents industry advocacy and lobbying positions regarding proposed and pending EU regulatory frameworks rather than enacted operational changes or technical deployments.",
+      "source": {
+        "title": "European container glass industry welcomes Simplification efforts but concerns remain on packaging minimisation rules - FEVE",
+        "publisher": "feve.org",
+        "url": "https://feve.org/simplification_rules"
+      },
+      "contentHash": "a5259b904b4c40a89157ea36ca54f3421eabf1f23947f7eb95b0562c654686c9",
       "publicationMode": "automatic",
       "published": true
     }
