@@ -2,19 +2,19 @@
   "meta": {
     "product": "Glass / Radar",
     "subtitle": "Evidence-led industry intelligence",
-    "asOf": "2026-12-04",
+    "asOf": "2026-12-06",
     "mode": "automated",
     "notice": "Signals, qualifying new themes and monthly intelligence are published automatically from public-source evidence.",
-    "lastPipelineRun": "2026-12-04T20:01:11.674398+00:00"
+    "lastPipelineRun": "2026-12-06T19:14:48.115699+00:00"
   },
   "themes": [
     {
       "id": "electric-hybrid-melting",
       "name": "Electric & hybrid melting",
       "category": "Decarbonisation",
-      "status": "Weakening",
+      "status": "Emerging",
       "score": 72,
-      "previousScore": 88,
+      "previousScore": 72,
       "summary": "Pilot validation and announced industrial-scale projects are moving hybrid melting from demonstration toward deployment.",
       "whyLabel": "Multiple primary-source signals now cover a year of stable pilot operation, an operating hybrid insulation-glass furnace and a planned large flat-glass installation. Economics, grid capacity and project delivery remain open.",
       "signalIds": [
@@ -31,7 +31,7 @@
       "category": "Circularity",
       "status": "Mature",
       "score": 86,
-      "previousScore": 84,
+      "previousScore": 86,
       "summary": "Cullet is increasingly treated as both a circularity lever and an enabler of lower-energy melting, while collection quality remains the bottleneck.",
       "whyLabel": "Sector guidance now links cullet quality, recycled-content accounting, energy reduction and electrification. Evidence is strong on the need, but infrastructure and contamination constraints limit scale.",
       "signalIds": [
@@ -40,7 +40,8 @@
         "sig-volta-year-one",
         "sig-feve-blueprint",
         "sig-90359c493d70",
-        "sig-30660875fcf3"
+        "sig-30660875fcf3",
+        "sig-a7a3c005d977"
       ],
       "published": true
     },
@@ -48,9 +49,9 @@
       "id": "energy-infrastructure",
       "name": "Clean-energy infrastructure",
       "category": "Policy & market",
-      "status": "Weakening",
+      "status": "Emerging",
       "score": 53,
-      "previousScore": 69,
+      "previousScore": 53,
       "summary": "Access to affordable low-carbon electricity, hydrogen and grid capacity is becoming a gating factor for furnace transitions.",
       "whyLabel": "Industry-wide evidence consistently names energy price, electricity availability and infrastructure as deployment constraints. The theme is material but still shaped more by enabling conditions than completed projects.",
       "signalIds": [
@@ -64,15 +65,17 @@
       "id": "recycled-content-rules",
       "name": "Recycled-content measurement",
       "category": "Policy & market",
-      "status": "Candidate",
-      "score": 46,
-      "previousScore": 48,
+      "status": "Emerging",
+      "score": 72,
+      "previousScore": 46,
       "summary": "A common definition and calculation method for recycled content is emerging as a distinct policy and claims issue.",
       "whyLabel": "The topic has clear policy relevance but currently rests on too few independent evidence families to graduate beyond Candidate.",
       "signalIds": [
         "sig-flat-glass-recycling-qa",
         "sig-recycled-content-definition",
-        "sig-f9ddf07f0d75"
+        "sig-f9ddf07f0d75",
+        "sig-50c66d2e211b",
+        "sig-2baeeb2a2f46"
       ],
       "published": true
     }
@@ -334,6 +337,208 @@
         "url": "https://www.glassonline.com/agc-glass-europe-glass-recycling-collaboration-at-jambes-site"
       },
       "contentHash": "f1439008382994735c448042632fea9eef982f6562a1b0e55faa56dc4fbc2f64",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-50c66d2e211b",
+      "title": "Joint position on the use of verified software to assess product performance in the revised EU Construction Products Regulation - Glass for Europe",
+      "publishedAt": "2026-10-16",
+      "organisation": "glassforeurope.com",
+      "region": "Not stated",
+      "sourceType": "Public web source",
+      "sourceQuality": "Secondary",
+      "confidence": "Medium",
+      "maturity": "Automatically classified",
+      "themeIds": [
+        "recycled-content-rules"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "glassforeurope-com-2026-10-joint-position-verified-software-assess",
+      "whatChanged": "Skip to content +32 2 538 43 77 info@glassforeurope.com Joint position on the use of verified software to assess product performance in the revised EU Construction Products Regulation October 16, 2026 Download position paper 1. Introduction The revision of the EU Construction Products Regulation (EU 2024/3110) pursues important and explicitly supported objectives of furthering harmonisation of the European internal market, increasing transparency along the value chain, and integrating sustainability, climate protection and resource efficiency consistently in the construction sector. In particular, the extension of the basic requirements for construction works includes environmental criteria…",
+      "whyMatters": "Potentially relevant change detected by the rules-based fallback and published with medium confidence.",
+      "practicalImplication": "Use the original source link to inspect the evidence before relying on the interpretation.",
+      "watchNext": "Verify the change against a primary source and identify a concrete next milestone.",
+      "fact": "Skip to content +32 2 538 43 77 info@glassforeurope.com Joint position on the use of verified software to assess product performance in the revised EU Construction Products Regulation October 16, 2026 Download position paper 1. Introduction The revision of the EU Construction Products Regulation (EU 2024/3110) pursues important and explicitly supported objectives of furthering harmonisation of the European internal market, increasing transparency along the value chain, and integrating sustainability, climate protection and resource efficiency consistently in the construction sector. In particular, the extension of the basic requirements for construction works includes environmental criteria…",
+      "interpretation": "Automatically collected, not AI-synthesised because no AI API key was available.",
+      "source": {
+        "title": "Joint position on the use of verified software to assess product performance in the revised EU Construction Products Regulation - Glass for Europe",
+        "publisher": "glassforeurope.com",
+        "url": "https://glassforeurope.com/european-associations-call-on-the-commission-to-enable-verified-software-tools-under-the-cpr"
+      },
+      "contentHash": "bdba351ee66493d5c4cd51d8076bbfa4c413f7d05a557dedacfc5a102bcc3831",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-2baeeb2a2f46",
+      "title": "FEVE attends event exploring implementation of the PPWR | GlassOnline.com - The World's Leading Glass Industry Website",
+      "publishedAt": "2026-12-04",
+      "organisation": "glassonline.com",
+      "region": "Not stated",
+      "sourceType": "Public web source",
+      "sourceQuality": "Secondary",
+      "confidence": "Medium",
+      "maturity": "Automatically classified",
+      "themeIds": [
+        "recycled-content-rules"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "glassonline-com-2026-12-feve-attends-event-exploring-implementation",
+      "whatChanged": "FEVE attends event exploring implementation of the PPWR NEWS Events 4 December 2026 FEVE was pleased to attend he event organised by UNESDA – Soft Drinks Europe , with the support of The Parliament magazine, exploring the practical implementation of the Packaging and Packaging Waste Regulation (PPWR). The discussions highlighted important considerations for the packaging minimisation requirements. Packaging shape and design are intrinsically linked to brand identity and product differentiation. In many cases, consumers recognise a product simply by the shape of its packaging. This is why the future harmonised standard must recognise packaging shape as the starting point for the minimisation…",
+      "whyMatters": "Potentially relevant change detected by the rules-based fallback and published with medium confidence.",
+      "practicalImplication": "Use the original source link to inspect the evidence before relying on the interpretation.",
+      "watchNext": "Verify the change against a primary source and identify a concrete next milestone.",
+      "fact": "FEVE attends event exploring implementation of the PPWR NEWS Events 4 December 2026 FEVE was pleased to attend he event organised by UNESDA – Soft Drinks Europe , with the support of The Parliament magazine, exploring the practical implementation of the Packaging and Packaging Waste Regulation (PPWR). The discussions highlighted important considerations for the packaging minimisation requirements. Packaging shape and design are intrinsically linked to brand identity and product differentiation. In many cases, consumers recognise a product simply by the shape of its packaging. This is why the future harmonised standard must recognise packaging shape as the starting point for the minimisation…",
+      "interpretation": "Automatically collected, not AI-synthesised because no AI API key was available.",
+      "source": {
+        "title": "FEVE attends event exploring implementation of the PPWR | GlassOnline.com - The World's Leading Glass Industry Website",
+        "publisher": "glassonline.com",
+        "url": "https://www.glassonline.com/feve-attends-event-exploring-implementation-of-the-ppwr"
+      },
+      "contentHash": "f8da118a9726afc43cf769bdc552b561fac69a5e58b93152610ec5a18389d8fd",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-a7a3c005d977",
+      "title": "Efficient glass crushing with EME | GlassOnline.com - The World's Leading Glass Industry Website",
+      "publishedAt": "2026-12-04",
+      "organisation": "glassonline.com",
+      "region": "Not stated",
+      "sourceType": "Public web source",
+      "sourceQuality": "Secondary",
+      "confidence": "Medium",
+      "maturity": "Automatically classified",
+      "themeIds": [
+        "closed-loop-recycling"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "glassonline-com-2026-12-efficient-crushing-glassonline-world-leading",
+      "whatChanged": "Efficient glass crushing with EME NEWS Product news 4 December 2026 Looking for a reliable, flexible and efficient glass crushing solution? EME ’s Double Roll Crushers offer: Low dust and noise emissions Adjustable final particle size Compact, maintenance-friendly design Throughput capacities of up to approximately 24 tonnes per hour And that’s just one of EME’s solutions. From Hammer Crushers to Secondary Crushers and Edge Trim Crushers, EME offers a comprehensive range of crushing technologies for processing production cullet, flat glass and container glass. Tags cullet EME glass crushing glass recycling production cullet processing sorg group Share Facebook Twitter WhatsApp Linkedin…",
+      "whyMatters": "Potentially relevant change detected by the rules-based fallback and published with medium confidence.",
+      "practicalImplication": "Use the original source link to inspect the evidence before relying on the interpretation.",
+      "watchNext": "Verify the change against a primary source and identify a concrete next milestone.",
+      "fact": "Efficient glass crushing with EME NEWS Product news 4 December 2026 Looking for a reliable, flexible and efficient glass crushing solution? EME ’s Double Roll Crushers offer: Low dust and noise emissions Adjustable final particle size Compact, maintenance-friendly design Throughput capacities of up to approximately 24 tonnes per hour And that’s just one of EME’s solutions. From Hammer Crushers to Secondary Crushers and Edge Trim Crushers, EME offers a comprehensive range of crushing technologies for processing production cullet, flat glass and container glass. Tags cullet EME glass crushing glass recycling production cullet processing sorg group Share Facebook Twitter WhatsApp Linkedin…",
+      "interpretation": "Automatically collected, not AI-synthesised because no AI API key was available.",
+      "source": {
+        "title": "Efficient glass crushing with EME | GlassOnline.com - The World's Leading Glass Industry Website",
+        "publisher": "glassonline.com",
+        "url": "https://www.glassonline.com/efficient-glass-crushing-with-eme"
+      },
+      "contentHash": "4a0e6cf180a39b10e69c81c580d31f45002be0de2d3d4dde376b4eeb031c1ed3",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-a3bf79971f28",
+      "title": "Shengmu adds automated Sparklike argon measurement to its 4SG line | GlassOnline.com - The World's Leading Glass Industry Website",
+      "publishedAt": "2026-12-03",
+      "organisation": "glassonline.com",
+      "region": "Not stated",
+      "sourceType": "Public web source",
+      "sourceQuality": "Secondary",
+      "confidence": "Medium",
+      "maturity": "Automatically classified",
+      "themeIds": [],
+      "candidateTheme": "Flat Glass Capacity Shift",
+      "evidenceFamily": "glassonline-com-2026-12-shengmu-adds-automated-sparklike-argon",
+      "whatChanged": "Shengmu adds automated Sparklike argon measurement to its 4SG line NEWS Product news 3 December 2026 Shengmu Technology Glass has put a fully automated inline inspection line into production. The line combines Sparklike ’s Laser Components for non-destructive argon measurement with a handling system built by German machine builder GFP , integrated with the permanently sealed Ködispace® 4SG™ warm-edge system. Every pane is measured, and the gas fill rate is held at 90 to 95 percent argon across the production run. Why every unit matters Batch sampling checks only part of the output, so sealed units with insufficient argon can reach the building site. Gas leakage, fogging and coating…",
+      "whyMatters": "Potentially relevant change detected by the rules-based fallback and published with medium confidence.",
+      "practicalImplication": "Use the original source link to inspect the evidence before relying on the interpretation.",
+      "watchNext": "Verify the change against a primary source and identify a concrete next milestone.",
+      "fact": "Shengmu adds automated Sparklike argon measurement to its 4SG line NEWS Product news 3 December 2026 Shengmu Technology Glass has put a fully automated inline inspection line into production. The line combines Sparklike ’s Laser Components for non-destructive argon measurement with a handling system built by German machine builder GFP , integrated with the permanently sealed Ködispace® 4SG™ warm-edge system. Every pane is measured, and the gas fill rate is held at 90 to 95 percent argon across the production run. Why every unit matters Batch sampling checks only part of the output, so sealed units with insufficient argon can reach the building site. Gas leakage, fogging and coating…",
+      "interpretation": "Automatically collected, not AI-synthesised because no AI API key was available.",
+      "source": {
+        "title": "Shengmu adds automated Sparklike argon measurement to its 4SG line | GlassOnline.com - The World's Leading Glass Industry Website",
+        "publisher": "glassonline.com",
+        "url": "https://www.glassonline.com/shengmu-adds-automated-sparklike-argon-measurement-to-its-4sg-line"
+      },
+      "contentHash": "07df83c3472c7399a10e77daf8ee55ceaddd40b19f50dbbd7f25ff6f0c4fcf28",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-1986e5d3156e",
+      "title": "All AGP-North America’s facilities achieve FSSC 22000 Certification | GlassOnline.com - The World's Leading Glass Industry Website",
+      "publishedAt": "2026-12-03",
+      "organisation": "glassonline.com",
+      "region": "Not stated",
+      "sourceType": "Public web source",
+      "sourceQuality": "Secondary",
+      "confidence": "Medium",
+      "maturity": "Automatically classified",
+      "themeIds": [],
+      "candidateTheme": null,
+      "evidenceFamily": "glassonline-com-2026-12-north-america-facilities-achieve-fssc",
+      "whatChanged": "All AGP-North America’s facilities achieve FSSC 22000 Certification NEWS Company news 3 December 2026 With Ardagh Glass Packaging-North America ’s facility in Madera, California, completing a comprehensive audit process in November, all nine facilities across AGP-North America now have FSSC 22000 Food Safety System Certification. This achievement underscores AGP-North America’s commitment to high standards of food safety and quality and to manufacturing safe, reliable glass packaging solutions for food and beverage brands from coast to coast. A robust approach to food safety Recognised by the Global Food Safety Initiative (GFSI), FSSC 22000 provides a comprehensive framework for managing an…",
+      "whyMatters": "Potentially relevant change detected by the rules-based fallback and published with medium confidence.",
+      "practicalImplication": "Use the original source link to inspect the evidence before relying on the interpretation.",
+      "watchNext": "Verify the change against a primary source and identify a concrete next milestone.",
+      "fact": "All AGP-North America’s facilities achieve FSSC 22000 Certification NEWS Company news 3 December 2026 With Ardagh Glass Packaging-North America ’s facility in Madera, California, completing a comprehensive audit process in November, all nine facilities across AGP-North America now have FSSC 22000 Food Safety System Certification. This achievement underscores AGP-North America’s commitment to high standards of food safety and quality and to manufacturing safe, reliable glass packaging solutions for food and beverage brands from coast to coast. A robust approach to food safety Recognised by the Global Food Safety Initiative (GFSI), FSSC 22000 provides a comprehensive framework for managing an…",
+      "interpretation": "Automatically collected, not AI-synthesised because no AI API key was available.",
+      "source": {
+        "title": "All AGP-North America’s facilities achieve FSSC 22000 Certification | GlassOnline.com - The World's Leading Glass Industry Website",
+        "publisher": "glassonline.com",
+        "url": "https://www.glassonline.com/all-agp-north-americas-facilities-achieve-fssc-22000-certification"
+      },
+      "contentHash": "7a369ed4be09ce36b5bd69de073e134957cd1ff8adcfc74e97af140346edaad0",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-2cee1b397e35",
+      "title": "A Message from the Chief Technology Officer ï½ Technology and Innovation ï½ AGC",
+      "publishedAt": "2026-12-03",
+      "organisation": "agc.com",
+      "region": "Not stated",
+      "sourceType": "Public web source",
+      "sourceQuality": "Secondary",
+      "confidence": "Medium",
+      "maturity": "Automatically classified",
+      "themeIds": [],
+      "candidateTheme": "Flat Glass Capacity Shift",
+      "evidenceFamily": "agc-com-2026-12-message-chief-technology-officer-technology",
+      "whatChanged": "A Message from the Chief Technology Officer We embed innovation into daily operations through a systematic framework, enhancing corporate value. Hideyuki Kurata Representative Director, Executive Vice President, CTO, General Manager of the Technology General Division Technology Development Driving Business Activities For AGC, technology development is the driving force behind our business activities. This is grounded in the founding spirit of âcontributing to society through materials and solutions,â established when we pioneered the domestic production of flat glass. Since its founding, AGC has consistently pursued the development and advancement of new technologies, and whenever…",
+      "whyMatters": "Potentially relevant change detected by the rules-based fallback and published with medium confidence.",
+      "practicalImplication": "Use the original source link to inspect the evidence before relying on the interpretation.",
+      "watchNext": "Verify the change against a primary source and identify a concrete next milestone.",
+      "fact": "A Message from the Chief Technology Officer We embed innovation into daily operations through a systematic framework, enhancing corporate value. Hideyuki Kurata Representative Director, Executive Vice President, CTO, General Manager of the Technology General Division Technology Development Driving Business Activities For AGC, technology development is the driving force behind our business activities. This is grounded in the founding spirit of âcontributing to society through materials and solutions,â established when we pioneered the domestic production of flat glass. Since its founding, AGC has consistently pursued the development and advancement of new technologies, and whenever…",
+      "interpretation": "Automatically collected, not AI-synthesised because no AI API key was available.",
+      "source": {
+        "title": "A Message from the Chief Technology Officer ï½ Technology and Innovation ï½ AGC",
+        "publisher": "agc.com",
+        "url": "https://www.agc.com/en/innovation/message/index.html"
+      },
+      "contentHash": "71afdb680348323ec5aa6efc732ff2927b5a2404fa7eb4122dac22cae6b3e8f1",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-1e6611d8a346",
+      "title": "Technology Development Strategy ï½ Technology and Innovation ï½ AGC",
+      "publishedAt": "2026-12-03",
+      "organisation": "agc.com",
+      "region": "Not stated",
+      "sourceType": "Public web source",
+      "sourceQuality": "Secondary",
+      "confidence": "Medium",
+      "maturity": "Automatically classified",
+      "themeIds": [],
+      "candidateTheme": null,
+      "evidenceFamily": "agc-com-2026-12-technology-development-strategy-technology-innovation",
+      "whatChanged": "Technology Development Strategy Technology Development Strategies and Key Measures The AGC Group will continuously generate innovations that will shape the next 50 or 100 years to realize a sustainable society. To achieve this goal, we will steadily implement four key measures: contributing to the acceleration of CX through ambidextrous development, enhancing competitiveness by accelerating DX, promoting sustainability management, and promoting open innovation, and aim to achieve results. BTOL activities Contributing to the acceleration of CX through ambidextrous development Enhancing competitiveness by accelerating DX Promoting sustainability management Promoting open innovation 1.BTOL…",
+      "whyMatters": "Potentially relevant change detected by the rules-based fallback and published with medium confidence.",
+      "practicalImplication": "Use the original source link to inspect the evidence before relying on the interpretation.",
+      "watchNext": "Verify the change against a primary source and identify a concrete next milestone.",
+      "fact": "Technology Development Strategy Technology Development Strategies and Key Measures The AGC Group will continuously generate innovations that will shape the next 50 or 100 years to realize a sustainable society. To achieve this goal, we will steadily implement four key measures: contributing to the acceleration of CX through ambidextrous development, enhancing competitiveness by accelerating DX, promoting sustainability management, and promoting open innovation, and aim to achieve results. BTOL activities Contributing to the acceleration of CX through ambidextrous development Enhancing competitiveness by accelerating DX Promoting sustainability management Promoting open innovation 1.BTOL…",
+      "interpretation": "Automatically collected, not AI-synthesised because no AI API key was available.",
+      "source": {
+        "title": "Technology Development Strategy ï½ Technology and Innovation ï½ AGC",
+        "publisher": "agc.com",
+        "url": "https://www.agc.com/en/innovation/strategy/index.html"
+      },
+      "contentHash": "52f97799305b2258f7e63b518dc02fd959f9ac75935116d206834a52e2e10ed5",
       "publicationMode": "automatic",
       "published": true
     }
