@@ -6,7 +6,12 @@ on:
       generate_monthly:
         description: "Generate formal monthly report for the previous complete calendar month"
         required: false
-        default: "false"
+        default: false
+        type: boolean
+      backfill:
+        description: "Run one-time 2-year historical backfill (scheduled runs stay incremental)"
+        required: false
+        default: false
         type: boolean
   schedule:
     # Weekly every Monday at 08:00 CET (07:00 UTC)
@@ -46,15 +51,19 @@ jobs:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           RADAR_USER_AGENT: ${{ vars.RADAR_USER_AGENT }}
           MAX_RESULTS_PER_QUERY: "8"
-          MAX_ARTICLES_PER_RUN: "45"
-          PIPELINE_BUDGET_SECONDS: "1200"
-          FORCE_MONTHLY: ${{ github.event.inputs.generate_monthly || 'false' }}
+          MAX_ARTICLES_PER_RUN: ${{ inputs.backfill == true && '120' || '45' }}
+          PIPELINE_BUDGET_SECONDS: ${{ inputs.backfill == true && '2100' || '1200' }}
+          FORCE_MONTHLY: ${{ inputs.generate_monthly || false }}
+          RUN_BACKFILL: ${{ inputs.backfill || false }}
         run: |
+          ARGS=""
           if [ "$FORCE_MONTHLY" = "true" ]; then
-            python -u agent/pipeline.py --monthly
-          else
-            python -u agent/pipeline.py
+            ARGS="$ARGS --monthly"
           fi
+          if [ "$RUN_BACKFILL" = "true" ]; then
+            ARGS="$ARGS --backfill --years 2"
+          fi
+          python -u agent/pipeline.py $ARGS
       - uses: actions/setup-node@v5
         with:
           node-version: "24"

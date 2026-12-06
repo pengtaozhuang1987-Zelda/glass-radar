@@ -145,33 +145,40 @@ def get(url: str, *, timeout: tuple[int, int] | int = HTTP_TIMEOUT) -> requests.
     return None
 
 
-def discover_tavily(config: dict[str, Any]) -> list[str]:
+def discover_tavily(config: dict[str, Any], *, backfill: bool = False, years: int = 2) -> list[str]:
     key = os.getenv("TAVILY_API_KEY")
     if not key:
         log("INFO TAVILY_API_KEY is not set; search discovery skipped.")
         return []
-    max_results = int(os.getenv("MAX_RESULTS_PER_QUERY", "6"))
+    max_results = int(os.getenv("MAX_RESULTS_PER_QUERY", "8"))
     headers = {
         "Content-Type": "application/json",
         "Authorization": f"Bearer {key}",
         "User-Agent": USER_AGENT,
     }
+    queries = list(config["search_queries"])
+    if backfill:
+        cur_year = date.today().year
+        year_terms = " ".join(str(cur_year - i) for i in range(years))
+        queries += [f"{q} {year_terms}" for q in config["search_queries"][:4]]
     found: list[str] = []
-    for query in config["search_queries"]:
+    for query in queries:
         if budget_exceeded(90):
             log("INFO Stopping search discovery; time budget nearly exhausted.")
             break
         try:
+            payload: dict[str, Any] = {
+                "query": query,
+                "search_depth": "basic",
+                "topic": "general",
+                "max_results": max_results,
+                "include_domains": config["allowed_domains"],
+            }
+            if not backfill:
+                payload["time_range"] = "month"
             r = requests.post(
                 "https://api.tavily.com/search",
-                json={
-                    "query": query,
-                    "search_depth": "basic",
-                    "topic": "general",
-                    "max_results": max_results,
-                    "time_range": "month",
-                    "include_domains": config["allowed_domains"],
-                },
+                json=payload,
                 headers=headers,
                 timeout=20,
             )
@@ -207,31 +214,53 @@ def discover_rss(config: dict[str, Any]) -> list[str]:
     return found
 
 
-def discover_seed_pages(config: dict[str, Any]) -> list[str]:
+def _find_next_page(soup: BeautifulSoup, current_url: str, domains: list[str]) -> str | None:
+    next_link = soup.select_one('a[rel="next"][href]')
+    if next_link:
+        href = canonical_url(urljoin(current_url, next_link.get("href")))
+        if href != canonical_url(current_url) and allowed(href, domains):
+            return href
+    for a in soup.select("a[href]"):
+        label = " ".join(a.get_text(" ", strip=True).split()).lower()
+        href_raw = a.get("href", "")
+        if label in {"next", "next >", "older", "older posts", "2", "»", "›"} or re.search(r"(?:/page/2/?|\?page=2)\b", href_raw):
+            href = canonical_url(urljoin(current_url, href_raw))
+            if href != canonical_url(current_url) and allowed(href, domains):
+                return href
+    return None
+
+
+def discover_seed_pages(config: dict[str, Any], *, backfill: bool = False) -> list[str]:
     found: list[str] = []
     hints = re.compile(r"news|press|project|innovation|glass|recycl|furnace|carbon|hydrogen|electric|float|tableware|media", re.I)
     skip_index = re.compile(r"(?:\?page=|/page/|/category/|/tag/|/news/?$|/news-centre/?$|/press-releases/?$|/media/?$)", re.I)
+    max_pages = 3 if backfill else 1
+    max_per_seed = 30 if backfill else 10
     for seed in config.get("seed_urls", []):
-        if budget_exceeded(90):
-            log("INFO Stopping page discovery; time budget nearly exhausted.")
-            break
-        response = get(seed)
-        if not response:
-            continue
-        soup = BeautifulSoup(response.text, "html.parser")
+        page_url: str | None = seed
         per_seed = 0
-        for a in soup.select("a[href]"):
-            text = " ".join(a.get_text(" ", strip=True).split())
-            href = canonical_url(urljoin(response.url, a.get("href")))
-            if href == canonical_url(seed) or skip_index.search(href):
-                continue
-            if allowed(href, config["allowed_domains"]) and hints.search(text + " " + href):
-                if href not in found:
-                    found.append(href)
-                    per_seed += 1
-                    if per_seed >= 10:
-                        break
-        time.sleep(0.4)
+        for _ in range(max_pages):
+            if not page_url or budget_exceeded(90):
+                break
+            response = get(page_url)
+            if not response:
+                break
+            soup = BeautifulSoup(response.text, "html.parser")
+            for a in soup.select("a[href]"):
+                text = " ".join(a.get_text(" ", strip=True).split())
+                href = canonical_url(urljoin(response.url, a.get("href")))
+                if href == canonical_url(seed) or skip_index.search(href):
+                    continue
+                if allowed(href, config["allowed_domains"]) and hints.search(text + " " + href):
+                    if href not in found:
+                        found.append(href)
+                        per_seed += 1
+                        if per_seed >= max_per_seed:
+                            break
+            if per_seed >= max_per_seed:
+                break
+            page_url = _find_next_page(soup, response.url, config["allowed_domains"]) if backfill else None
+            time.sleep(0.4)
     return found
 
 
@@ -889,17 +918,24 @@ def run(args: argparse.Namespace) -> int:
     existing_urls = {canonical_url(s["source"]["url"]) for s in data["signals"]}
     existing_hashes = {s.get("contentHash") for s in data["signals"] if s.get("contentHash")}
     existing_families = {signal_family_key(s): s for s in data["signals"]}
-    tavily_urls = discover_tavily(config)
+    tavily_urls = discover_tavily(config, backfill=args.backfill, years=args.years)
     rss_urls = discover_rss(config)
-    seed_urls = discover_seed_pages(config)
+    seed_urls = discover_seed_pages(config, backfill=args.backfill)
     print(f"INFO Discovery counts -> tavily={len(tavily_urls)}, rss={len(rss_urls)}, seeds={len(seed_urls)}", flush=True)
     candidates = list(dict.fromkeys(tavily_urls + rss_urls + seed_urls))
     valid_theme_ids = {t["id"] for t in data["themes"]}
     new_candidates = [u for u in candidates if canonical_url(u) not in existing_urls]
-    max_articles = int(os.getenv("MAX_ARTICLES_PER_RUN", "45"))
-    log(f"INFO Discovered {len(candidates)} candidate URLs ({len(new_candidates)} unseen); evaluating up to {max_articles}.")
+    default_max = "120" if args.backfill else "45"
+    max_articles = int(os.getenv("MAX_ARTICLES_PER_RUN", default_max))
+    min_date = today - timedelta(days=365 * args.years) if args.backfill else None
+    log(
+        f"INFO Discovered {len(candidates)} candidate URLs ({len(new_candidates)} unseen); "
+        f"evaluating up to {max_articles} (backfill={args.backfill})."
+    )
+    api_key, _, _, _ = _ai_config()
     added = 0
     evaluated = 0
+    consecutive_ai_errors = 0
     for url in new_candidates[:max_articles]:
         if budget_exceeded(90):
             log(
@@ -914,10 +950,19 @@ def run(args: argparse.Namespace) -> int:
         article = extract_article(url)
         if not article or article["contentHash"] in existing_hashes:
             continue
+        if min_date and date.fromisoformat(article["publishedAt"]) < min_date:
+            continue
         score, fallback_themes = heuristic_score(article, config)
         if score < config["minimum_signal_score"]:
             continue
         assessment = ai_classify(article, data["themes"], fallback_themes)
+        if api_key and assessment is None:
+            consecutive_ai_errors += 1
+            if consecutive_ai_errors >= 3:
+                log("WARN Stopping early after 3 consecutive AI errors; saving collected signals.")
+                break
+            continue
+        consecutive_ai_errors = 0
         signal = make_signal(article, assessment, score, fallback_themes, valid_theme_ids)
         if not signal:
             continue
@@ -953,6 +998,17 @@ def parse_args() -> argparse.Namespace:
         "--monthly",
         action="store_true",
         help="Force generation of the formal monthly report for the previous complete calendar month",
+    )
+    parser.add_argument(
+        "--backfill",
+        action="store_true",
+        help="One-time historical backfill across pagination and wider search window",
+    )
+    parser.add_argument(
+        "--years",
+        type=int,
+        default=2,
+        help="Lookback window in years when --backfill is enabled (default: 2)",
     )
     return parser.parse_args()
 
