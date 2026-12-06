@@ -37,6 +37,25 @@ CONFIG_FILE = Path(__file__).resolve().parent / "config" / "sources.json"
 USER_AGENT = os.getenv("RADAR_USER_AGENT", "GlassRadarBot/0.1 (+contact@example.com)")
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": USER_AGENT, "Accept-Language": "en,en-US;q=0.8"})
+# GitHub Actions kills the job at timeout-minutes. Stop early enough to score, save, test, and commit.
+_RUN_STARTED = time.monotonic()
+_BUDGET_SECONDS = int(os.getenv("PIPELINE_BUDGET_SECONDS", "3000"))
+_ROBOTS_CACHE: dict[str, RobotFileParser] = {}
+_AI_CLIENT: Any = None
+HTTP_TIMEOUT = (6, 12)
+
+
+def log(message: str) -> None:
+    print(message, flush=True)
+
+
+def budget_remaining() -> float:
+    return _BUDGET_SECONDS - (time.monotonic() - _RUN_STARTED)
+
+
+def budget_exceeded(reserve: float = 0) -> bool:
+    return budget_remaining() <= reserve
+
 
 CHANGE_TERMS = {
     "commissioned", "inaugurated", "launched", "announced", "approved", "published",
@@ -53,7 +72,6 @@ NOISE_TERMS = {"career", "webinar registration", "cookie", "privacy policy", "co
 PRIMARY_SOURCE_PREFIXES = (
     "official", "industry", "policy", "government", "eu", "research", "patent", "position",
 )
-_ROBOTS_CACHE: dict[str, RobotFileParser | bool] = {}
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -75,49 +93,62 @@ def allowed(url: str, domains: list[str]) -> bool:
     return any(host == d or host.endswith("." + d) for d in domains)
 
 
-def robots_allows(url: str) -> bool:
-    p = urlparse(url)
-    origin = f"{p.scheme}://{p.netloc}"
+def _robots_parser(url: str) -> RobotFileParser:
+    """Fetch each origin's robots.txt once, with a hard timeout.
+
+    urllib's RobotFileParser.read() has no timeout, so one stalled robots.txt
+    held the GitHub Actions job until the 30-minute limit cancelled it.
+    """
+    parsed = urlparse(url)
+    origin = f"{parsed.scheme}://{parsed.netloc}".lower()
     cached = _ROBOTS_CACHE.get(origin)
     if cached is not None:
-        return cached if isinstance(cached, bool) else cached.can_fetch(USER_AGENT, url)
-    robots = f"{origin}/robots.txt"
+        return cached
+    rp = RobotFileParser()
+    robots_url = f"{origin}/robots.txt"
     try:
-        resp = SESSION.get(robots, timeout=10)
-        if resp.status_code == 200:
-            rp = RobotFileParser()
-            rp.parse(resp.text.splitlines())
-            _ROBOTS_CACHE[origin] = rp
-            return rp.can_fetch(USER_AGENT, url)
-        if resp.status_code in (404, 410):
-            _ROBOTS_CACHE[origin] = True
-            return True
-        _ROBOTS_CACHE[origin] = False
-        return False
-    except Exception as exc:
-        print(f"SKIP robots ({type(exc).__name__}): {robots}", flush=True)
-        _ROBOTS_CACHE[origin] = False
+        response = SESSION.get(robots_url, timeout=(5, 8), allow_redirects=True)
+        if response.status_code in (401, 403) or response.status_code >= 500:
+            rp.disallow_all = True
+        elif response.status_code >= 400:
+            rp.allow_all = True
+        else:
+            rp.parse(response.text.splitlines())
+    except requests.RequestException as exc:
+        log(f"SKIP robots fetch: {robots_url} ({exc})")
+        rp.disallow_all = True
+    _ROBOTS_CACHE[origin] = rp
+    return rp
+
+
+def robots_allows(url: str) -> bool:
+    try:
+        return _robots_parser(url).can_fetch(USER_AGENT, url)
+    except Exception:
         return False
 
 
-def get(url: str, *, timeout: int = 20) -> requests.Response | None:
+def get(url: str, *, timeout: tuple[int, int] | int = HTTP_TIMEOUT) -> requests.Response | None:
+    if budget_exceeded(90):
+        log(f"SKIP budget: {url}")
+        return None
     if not robots_allows(url):
-        print(f"SKIP robots: {url}")
+        log(f"SKIP robots: {url}")
         return None
     try:
         response = SESSION.get(url, timeout=timeout, allow_redirects=True)
         if response.status_code == 200:
             return response
-        print(f"SKIP HTTP {response.status_code}: {url}")
+        log(f"SKIP HTTP {response.status_code}: {url}")
     except requests.RequestException as exc:
-        print(f"SKIP request: {url} ({exc})")
+        log(f"SKIP request: {url} ({exc})")
     return None
 
 
 def discover_tavily(config: dict[str, Any]) -> list[str]:
     key = os.getenv("TAVILY_API_KEY")
     if not key:
-        print("INFO TAVILY_API_KEY is not set; search discovery skipped.")
+        log("INFO TAVILY_API_KEY is not set; search discovery skipped.")
         return []
     max_results = int(os.getenv("MAX_RESULTS_PER_QUERY", "6"))
     headers = {
@@ -127,6 +158,9 @@ def discover_tavily(config: dict[str, Any]) -> list[str]:
     }
     found: list[str] = []
     for query in config["search_queries"]:
+        if budget_exceeded(90):
+            log("INFO Stopping search discovery; time budget nearly exhausted.")
+            break
         try:
             r = requests.post(
                 "https://api.tavily.com/search",
@@ -139,7 +173,7 @@ def discover_tavily(config: dict[str, Any]) -> list[str]:
                     "include_domains": config["allowed_domains"],
                 },
                 headers=headers,
-                timeout=30,
+                timeout=20,
             )
             r.raise_for_status()
             for row in r.json().get("results", []):
@@ -147,7 +181,7 @@ def discover_tavily(config: dict[str, Any]) -> list[str]:
                 if url and allowed(url, config["allowed_domains"]):
                     found.append(url)
         except requests.RequestException as exc:
-            print(f"WARN Tavily query failed: {query} ({exc})")
+            log(f"WARN Tavily query failed: {query} ({exc})")
         time.sleep(0.5)
     return found
 
@@ -155,6 +189,9 @@ def discover_tavily(config: dict[str, Any]) -> list[str]:
 def discover_rss(config: dict[str, Any]) -> list[str]:
     found: list[str] = []
     for feed_url in config.get("rss_feeds", []):
+        if budget_exceeded(90):
+            log("INFO Stopping feed discovery; time budget nearly exhausted.")
+            break
         response = get(feed_url)
         if not response:
             continue
@@ -175,6 +212,9 @@ def discover_seed_pages(config: dict[str, Any]) -> list[str]:
     hints = re.compile(r"news|press|project|innovation|glass|recycl|furnace|carbon|hydrogen|electric|float|tableware|media", re.I)
     skip_index = re.compile(r"(?:\?page=|/page/|/category/|/tag/|/news/?$|/news-centre/?$|/press-releases/?$|/media/?$)", re.I)
     for seed in config.get("seed_urls", []):
+        if budget_exceeded(90):
+            log("INFO Stopping page discovery; time budget nearly exhausted.")
+            break
         response = get(seed)
         if not response:
             continue
@@ -297,6 +337,19 @@ def _strip_json_fences(raw: str) -> str:
     return cleaned.strip()
 
 
+def _openai_client() -> Any | None:
+    """One client with a bounded timeout. The SDK default can wait 10 minutes per call."""
+    global _AI_CLIENT
+    api_key, base_url, _, _ = _ai_config()
+    if not api_key:
+        return None
+    if _AI_CLIENT is None:
+        from openai import OpenAI
+
+        _AI_CLIENT = OpenAI(api_key=api_key, base_url=base_url, timeout=40.0, max_retries=0)
+    return _AI_CLIENT
+
+
 def call_ai_json(
     model: str,
     system_prompt: str,
@@ -307,14 +360,16 @@ def call_ai_json(
     temperature: float = 0.1,
 ) -> dict[str, Any] | None:
     """Call OpenAI-compatible AI endpoint (Gemini free tier by default) with JSON validation & retries."""
-    api_key, base_url, _, _ = _ai_config()
-    if not api_key:
+    client = _openai_client()
+    if client is None or budget_exceeded(20):
+        if client is not None:
+            log("INFO Skipping AI call; collection time budget is nearly exhausted.")
         return None
-    from openai import OpenAI
-
-    client = OpenAI(api_key=api_key, base_url=base_url, timeout=45.0)
     last_error: Exception | None = None
     for attempt in range(1, max_retries + 1):
+        if budget_exceeded(20):
+            log("INFO Skipping remaining AI retries; collection time budget is nearly exhausted.")
+            break
         try:
             response = client.chat.completions.create(
                 model=model,
@@ -335,15 +390,15 @@ def call_ai_json(
             if missing:
                 raise ValueError(f"Missing required JSON keys: {missing}")
             # Gentle pacing to stay well within Gemini free-tier RPM limits
-            time.sleep(0.8)
+            time.sleep(min(0.8, max(0.0, budget_remaining() - 20)))
             return parsed
         except Exception as exc:
             last_error = exc
             if attempt < max_retries:
                 msg = str(exc).lower()
                 delay = 6 * attempt if ("429" in msg or "rate" in msg or "quota" in msg) else 1.5 * attempt
-                time.sleep(delay)
-    print(f"WARN AI JSON call failed ({model}) after {max_retries} attempts: {last_error}")
+                time.sleep(min(delay, max(0.0, budget_remaining() - 20)))
+    log(f"WARN AI JSON call failed ({model}) after {max_retries} attempts: {last_error}")
     return None
 
 
@@ -737,7 +792,7 @@ Return JSON only with this exact shape: {json.dumps(schema_hint)}"""
 def generate_monthly(data: dict[str, Any], *, run_monthly: bool) -> bool:
     """Generate idempotent monthly report on the 1st of the month (for the previous complete month)."""
     if not run_monthly:
-        print("INFO Regular weekly run: formal monthly report generation skipped (runs on the 1st).")
+        log("INFO Regular weekly run: formal monthly report generation skipped (runs on the 1st).")
         return False
 
     as_of = date.fromisoformat(data["meta"]["asOf"])
@@ -823,6 +878,10 @@ def generate_monthly(data: dict[str, Any], *, run_monthly: bool) -> bool:
 
 
 def run(args: argparse.Namespace) -> int:
+    global _RUN_STARTED, _BUDGET_SECONDS
+    _RUN_STARTED = time.monotonic()
+    _BUDGET_SECONDS = int(os.getenv("PIPELINE_BUDGET_SECONDS", "3000"))
+    log(f"INFO Collection budget is {_BUDGET_SECONDS}s.")
     config = load_json(CONFIG_FILE)
     data = load_json(DATA_FILE)
     today = date.today()
@@ -838,11 +897,20 @@ def run(args: argparse.Namespace) -> int:
     valid_theme_ids = {t["id"] for t in data["themes"]}
     new_candidates = [u for u in candidates if canonical_url(u) not in existing_urls]
     max_articles = int(os.getenv("MAX_ARTICLES_PER_RUN", "45"))
-    print(f"INFO Discovered {len(candidates)} candidate URLs ({len(new_candidates)} unseen); evaluating up to {max_articles}.", flush=True)
+    log(f"INFO Discovered {len(candidates)} candidate URLs ({len(new_candidates)} unseen); evaluating up to {max_articles}.")
     added = 0
+    evaluated = 0
     for url in new_candidates[:max_articles]:
+        if budget_exceeded(90):
+            log(
+                f"INFO Stopping after {evaluated} pages with {int(budget_remaining())}s left "
+                "so scores and the evidence file can be saved."
+            )
+            break
         if canonical_url(url) in existing_urls:
             continue
+        evaluated += 1
+        log(f"INFO Evaluating {evaluated}/{min(len(new_candidates), max_articles)}: {url}")
         article = extract_article(url)
         if not article or article["contentHash"] in existing_hashes:
             continue
@@ -855,7 +923,7 @@ def run(args: argparse.Namespace) -> int:
             continue
         fam = signal_family_key(signal)
         if fam in existing_families and signal.get("sourceQuality") != "Primary":
-            print(f"SKIP duplicate evidence family ({fam}): {signal['source']['url']}")
+            log(f"SKIP duplicate evidence family ({fam}): {signal['source']['url']}")
             continue
         data["signals"].append(signal)
         existing_urls.add(article["url"])
@@ -872,7 +940,7 @@ def run(args: argparse.Namespace) -> int:
     data["meta"]["lastPipelineRun"] = datetime.now(timezone.utc).isoformat()
     data["meta"]["mode"] = "automated" if api_key else "rules-fallback"
     save_json(DATA_FILE, data)
-    print(
+    log(
         f"DONE Added {added} signals, auto-published {new_themes} new themes, "
         f"monthly_report={'yes' if monthly_generated else 'no'}. Total: {len(data['signals'])} signals."
     )
