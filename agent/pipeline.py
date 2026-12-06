@@ -42,7 +42,12 @@ _RUN_STARTED = time.monotonic()
 _BUDGET_SECONDS = int(os.getenv("PIPELINE_BUDGET_SECONDS", "3000"))
 _ROBOTS_CACHE: dict[str, RobotFileParser] = {}
 _AI_CLIENT: Any = None
+_DAILY_EXHAUSTED_MODELS: set[str] = set()
 HTTP_TIMEOUT = (6, 12)
+SKIP_URL_RE = re.compile(
+    r"(?:\.(?:pdf|ashx|zip|png|jpe?g|gif|svg|docx?|xlsx?)$|/(?:catalogs?|related|mission|members|privacy|cookie|contact|about|careers?)(?:/|$))",
+    re.I,
+)
 
 
 def log(message: str) -> None:
@@ -387,12 +392,16 @@ def call_ai_json(
     required_keys: tuple[str, ...] = (),
     max_retries: int = 3,
     temperature: float = 0.1,
+    fallback_model: str | None = None,
 ) -> dict[str, Any] | None:
-    """Call OpenAI-compatible AI endpoint (Gemini free tier by default) with JSON validation & retries."""
+    """Call OpenAI-compatible AI endpoint with JSON validation, retries, and daily-quota fallback."""
     client = _openai_client()
     if client is None or budget_exceeded(20):
         if client is not None:
             log("INFO Skipping AI call; collection time budget is nearly exhausted.")
+        return None
+    active_model = fallback_model if (model in _DAILY_EXHAUSTED_MODELS and fallback_model) else model
+    if active_model in _DAILY_EXHAUSTED_MODELS:
         return None
     last_error: Exception | None = None
     for attempt in range(1, max_retries + 1):
@@ -401,7 +410,7 @@ def call_ai_json(
             break
         try:
             response = client.chat.completions.create(
-                model=model,
+                model=active_model,
                 temperature=temperature,
                 response_format={"type": "json_object"},
                 messages=[
@@ -423,11 +432,27 @@ def call_ai_json(
             return parsed
         except Exception as exc:
             last_error = exc
+            msg = str(exc)
+            lowered = msg.lower()
+            if "generaterequestsperday" in lowered or "perday" in lowered:
+                log(f"WARN Daily quota exhausted for {active_model}.")
+                _DAILY_EXHAUSTED_MODELS.add(active_model)
+                if fallback_model and fallback_model != active_model and fallback_model not in _DAILY_EXHAUSTED_MODELS:
+                    log(f"INFO Falling back to {fallback_model}.")
+                    return call_ai_json(
+                        fallback_model,
+                        system_prompt,
+                        user_prompt,
+                        required_keys=required_keys,
+                        max_retries=max_retries,
+                        temperature=temperature,
+                        fallback_model=None,
+                    )
+                return None
             if attempt < max_retries:
-                msg = str(exc).lower()
-                delay = 6 * attempt if ("429" in msg or "rate" in msg or "quota" in msg) else 1.5 * attempt
+                delay = 6 * attempt if ("429" in lowered or "rate" in lowered or "quota" in lowered) else 1.5 * attempt
                 time.sleep(min(delay, max(0.0, budget_remaining() - 20)))
-    log(f"WARN AI JSON call failed ({model}) after {max_retries} attempts: {last_error}")
+    log(f"WARN AI JSON call failed ({active_model}) after {max_retries} attempts: {last_error}")
     return None
 
 
@@ -453,11 +478,50 @@ def ai_classify(
     article: dict[str, Any],
     existing_themes: list[dict[str, Any]],
     fallback_themes: list[str],
+    *,
+    single_pass: bool = False,
 ) -> dict[str, Any] | None:
-    """Route extraction/filtering to fast model and deeper reasoning to reasoning model."""
+    """Route extraction/filtering to fast model and deeper reasoning to reasoning model (with daily-quota fallback)."""
     api_key, _, fast_model, reasoning_model = _ai_config()
     if not api_key:
         return None
+
+    if single_pass:
+        combined_schema = {
+            "accept": True,
+            "confidence": "High|Medium-high|Medium|Low",
+            "organisation": "publisher or named lead organisation",
+            "region": "country or region",
+            "sourceType": "Official company release|Industry association report|Research|Policy|Patent|Specialist media|Other",
+            "maturity": "Announcement|Pilot|Operating industrial asset|Policy proposal|Research",
+            "themeIds": ["existing theme id"],
+            "candidateTheme": "short name only if no existing theme fits, else null",
+            "evidenceFamily": "short kebab-case event key grouping articles about the exact same underlying announcement/event",
+            "whatChanged": "concise source-grounded summary of the concrete change",
+            "fact": "one source-grounded fact with exact numbers/dates preserved from the text",
+            "whyMatters": "cross-signal analytical explanation of why this change matters",
+            "practicalImplication": "concrete implication for material, sourcing, or technical teams",
+            "watchNext": "specific observable next milestone or independent verification signal",
+            "interpretation": "critical AI interpretation clearly distinguishing announcement/patent/claim from proven operating performance",
+        }
+        combined_prompt = f"""Assess whether this public page is a decision-relevant glass-industry signal.
+Primary sector focus: flat/architectural glass and household/tableware glassware (and container/packaging glass developments relevant to melting, cullet, or circularity) across major global production regions (Europe, Americas, China/Asia-Pacific, India, Middle East/Turkey).
+Reject generic marketing, event promotion, job pages, product pages with no new development, undated overview pages, and claims with no identifiable change.
+Never invent a number, date, company or claim. Treat announcements as announcements, not operating proof.
+Existing themes: {json.dumps([{'id': t['id'], 'name': t['name']} for t in existing_themes])}
+Suggested fallback themes (use only existing theme ids in themeIds; if none fits well, set themeIds to [] and propose candidateTheme): {json.dumps([t for t in fallback_themes if any(et['id'] == t for et in existing_themes)])}
+Return JSON only with this exact shape: {json.dumps(combined_schema)}
+Source title: {article['title']}
+Source URL: {article['url']}
+Published date: {article['publishedAt']}
+Source text: {article['body'][:12000]}
+"""
+        return call_ai_json(
+            fast_model,
+            "You are a cautious glass-industry intelligence analyst. Return valid JSON only.",
+            combined_prompt,
+            required_keys=("accept",),
+        )
 
     fast_schema = {
         "accept": True,
@@ -519,6 +583,7 @@ Return JSON only with this exact shape: {json.dumps(reasoning_schema)}
         "You are a cautious glass-industry intelligence analyst. Return valid JSON only.",
         reasoning_prompt,
         required_keys=("whyMatters", "practicalImplication", "watchNext", "interpretation"),
+        fallback_model=fast_model,
     )
     if reasoning_result is None:
         return None
@@ -669,7 +734,7 @@ def ai_cluster_candidate_themes(
     existing_themes: list[dict[str, Any]],
 ) -> list[dict[str, Any]] | None:
     """Use reasoning model to merge synonymous candidate labels and resolve overlap."""
-    api_key, _, _, reasoning_model = _ai_config()
+    api_key, _, fast_model, reasoning_model = _ai_config()
     if not api_key or len(signals) < 3:
         return None
     payload = [
@@ -695,6 +760,7 @@ Signals: {json.dumps(payload)}"""
         "You are a conservative evidence-clustering engine. Return valid JSON only.",
         prompt,
         required_keys=("clusters",),
+        fallback_model=fast_model,
     )
     if result is None or not isinstance(result.get("clusters"), list):
         return None
@@ -791,7 +857,7 @@ def _ai_synthesize_monthly(
     emerging_themes: list[dict[str, Any]],
     weak_or_dormant: list[dict[str, Any]],
 ) -> dict[str, Any] | None:
-    api_key, _, _, reasoning_model = _ai_config()
+    api_key, _, fast_model, reasoning_model = _ai_config()
     if not api_key:
         return None
     schema_hint = {
@@ -815,6 +881,7 @@ Return JSON only with this exact shape: {json.dumps(schema_hint)}"""
         "You are a disciplined industrial-intelligence editor. Return valid JSON only.",
         prompt,
         required_keys=("executiveSummary", "importantChanges", "nextMonth", "uncertaintyNote"),
+        fallback_model=fast_model,
     )
 
 
@@ -924,7 +991,17 @@ def run(args: argparse.Namespace) -> int:
     print(f"INFO Discovery counts -> tavily={len(tavily_urls)}, rss={len(rss_urls)}, seeds={len(seed_urls)}", flush=True)
     candidates = list(dict.fromkeys(tavily_urls + rss_urls + seed_urls))
     valid_theme_ids = {t["id"] for t in data["themes"]}
-    new_candidates = [u for u in candidates if canonical_url(u) not in existing_urls]
+    existing_host_paths = {(urlparse(u).netloc, urlparse(u).path) for u in existing_urls}
+    seen_host_paths = set(existing_host_paths)
+    new_candidates: list[str] = []
+    for u in candidates:
+        cu = canonical_url(u)
+        pu = urlparse(cu)
+        hp = (pu.netloc, pu.path)
+        if cu in existing_urls or hp in seen_host_paths or SKIP_URL_RE.search(cu):
+            continue
+        seen_host_paths.add(hp)
+        new_candidates.append(cu)
     default_max = "120" if args.backfill else "45"
     max_articles = int(os.getenv("MAX_ARTICLES_PER_RUN", default_max))
     min_date = today - timedelta(days=365 * args.years) if args.backfill else None
@@ -955,7 +1032,7 @@ def run(args: argparse.Namespace) -> int:
         score, fallback_themes = heuristic_score(article, config)
         if score < config["minimum_signal_score"]:
             continue
-        assessment = ai_classify(article, data["themes"], fallback_themes)
+        assessment = ai_classify(article, data["themes"], fallback_themes, single_pass=args.backfill)
         if api_key and assessment is None:
             consecutive_ai_errors += 1
             if consecutive_ai_errors >= 3:
