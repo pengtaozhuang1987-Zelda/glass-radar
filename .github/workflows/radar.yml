@@ -24,7 +24,7 @@ concurrency:
 jobs:
   collect-and-publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,9 +48,9 @@ jobs:
           FORCE_MONTHLY: ${{ github.event.inputs.generate_monthly || 'false' }}
         run: |
           if [ "$FORCE_MONTHLY" = "true" ]; then
-            python agent/pipeline.py --monthly
+            python -u agent/pipeline.py --monthly
           else
-            python agent/pipeline.py
+            python -u agent/pipeline.py
           fi
       - uses: actions/setup-node@v4
         with:

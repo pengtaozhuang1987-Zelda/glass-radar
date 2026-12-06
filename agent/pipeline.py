@@ -53,6 +53,7 @@ NOISE_TERMS = {"career", "webinar registration", "cookie", "privacy policy", "co
 PRIMARY_SOURCE_PREFIXES = (
     "official", "industry", "policy", "government", "eu", "research", "patent", "position",
 )
+_ROBOTS_CACHE: dict[str, RobotFileParser | bool] = {}
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -76,12 +77,26 @@ def allowed(url: str, domains: list[str]) -> bool:
 
 def robots_allows(url: str) -> bool:
     p = urlparse(url)
-    robots = f"{p.scheme}://{p.netloc}/robots.txt"
+    origin = f"{p.scheme}://{p.netloc}"
+    cached = _ROBOTS_CACHE.get(origin)
+    if cached is not None:
+        return cached if isinstance(cached, bool) else cached.can_fetch(USER_AGENT, url)
+    robots = f"{origin}/robots.txt"
     try:
-        rp = RobotFileParser(robots)
-        rp.read()
-        return rp.can_fetch(USER_AGENT, url)
-    except Exception:
+        resp = SESSION.get(robots, timeout=10)
+        if resp.status_code == 200:
+            rp = RobotFileParser()
+            rp.parse(resp.text.splitlines())
+            _ROBOTS_CACHE[origin] = rp
+            return rp.can_fetch(USER_AGENT, url)
+        if resp.status_code in (404, 410):
+            _ROBOTS_CACHE[origin] = True
+            return True
+        _ROBOTS_CACHE[origin] = False
+        return False
+    except Exception as exc:
+        print(f"SKIP robots ({type(exc).__name__}): {robots}", flush=True)
+        _ROBOTS_CACHE[origin] = False
         return False
 
 
@@ -297,7 +312,7 @@ def call_ai_json(
         return None
     from openai import OpenAI
 
-    client = OpenAI(api_key=api_key, base_url=base_url)
+    client = OpenAI(api_key=api_key, base_url=base_url, timeout=45.0)
     last_error: Exception | None = None
     for attempt in range(1, max_retries + 1):
         try:
@@ -815,13 +830,15 @@ def run(args: argparse.Namespace) -> int:
     existing_urls = {canonical_url(s["source"]["url"]) for s in data["signals"]}
     existing_hashes = {s.get("contentHash") for s in data["signals"] if s.get("contentHash")}
     existing_families = {signal_family_key(s): s for s in data["signals"]}
-    candidates = list(dict.fromkeys(
-        discover_tavily(config) + discover_rss(config) + discover_seed_pages(config)
-    ))
+    tavily_urls = discover_tavily(config)
+    rss_urls = discover_rss(config)
+    seed_urls = discover_seed_pages(config)
+    print(f"INFO Discovery counts -> tavily={len(tavily_urls)}, rss={len(rss_urls)}, seeds={len(seed_urls)}", flush=True)
+    candidates = list(dict.fromkeys(tavily_urls + rss_urls + seed_urls))
     valid_theme_ids = {t["id"] for t in data["themes"]}
     new_candidates = [u for u in candidates if canonical_url(u) not in existing_urls]
     max_articles = int(os.getenv("MAX_ARTICLES_PER_RUN", "45"))
-    print(f"INFO Discovered {len(candidates)} candidate URLs ({len(new_candidates)} unseen); evaluating up to {max_articles}.")
+    print(f"INFO Discovered {len(candidates)} candidate URLs ({len(new_candidates)} unseen); evaluating up to {max_articles}.", flush=True)
     added = 0
     for url in new_candidates[:max_articles]:
         if canonical_url(url) in existing_urls:

@@ -42,23 +42,20 @@
   ],
   "rss_feeds": [
     "https://feve.org/feed/",
-    "https://glassforeurope.com/feed/",
     "https://www.glassonline.com/feed/",
     "https://www.glassonweb.com/rss.xml"
   ],
   "seed_urls": [
     "https://feve.org/glass-news/",
     "https://glassforeurope.com/our-news/",
-    "https://www.saint-gobain.com/en/news",
     "https://www.agc.com/en/news/",
-    "https://www.pilkington.com/en/global/news",
+    "https://www.o-i.com/news/",
+    "https://www.verallia.com/en/news/",
     "https://vitro.com/en/news-center/",
-    "https://www.sisecam.com.tr/en/media",
-    "https://www.arc-intl.com/en/Medias/Press-releases",
     "https://www.borosil.com/media",
-    "https://www.xinyiglass.com/en/news/index.asp",
     "https://www.gpi.org/press-releases",
     "https://www.glassonline.com/category/news/",
+    "https://www.glass-international.com/news",
     "https://www.glassonweb.com/news",
     "https://www.glassglobal.com/news"
   ],
