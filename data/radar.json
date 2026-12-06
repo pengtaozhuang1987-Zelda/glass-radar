@@ -5,7 +5,7 @@
     "asOf": "2026-12-06",
     "mode": "automated",
     "notice": "Signals, qualifying new themes and monthly intelligence are published automatically from public-source evidence.",
-    "lastPipelineRun": "2026-12-06T19:14:48.115699+00:00"
+    "lastPipelineRun": "2026-12-06T19:23:28.011359+00:00"
   },
   "themes": [
     {
@@ -67,7 +67,7 @@
       "category": "Policy & market",
       "status": "Emerging",
       "score": 72,
-      "previousScore": 46,
+      "previousScore": 72,
       "summary": "A common definition and calculation method for recycled content is emerging as a distinct policy and claims issue.",
       "whyLabel": "The topic has clear policy relevance but currently rests on too few independent evidence families to graduate beyond Candidate.",
       "signalIds": [
