@@ -2,19 +2,19 @@
   "meta": {
     "product": "Glass / Radar",
     "subtitle": "Evidence-led industry intelligence",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-07",
     "mode": "automated",
     "notice": "Signals, qualifying new themes and monthly intelligence are published automatically from public-source evidence.",
-    "lastPipelineRun": "2026-12-06T20:20:44.330693+00:00"
+    "lastPipelineRun": "2026-12-07T08:51:06.015468+00:00"
   },
   "themes": [
     {
       "id": "electric-hybrid-melting",
       "name": "Electric & hybrid melting",
       "category": "Decarbonisation",
-      "status": "Accelerating",
+      "status": "Mature",
       "score": 100,
-      "previousScore": 72,
+      "previousScore": 100,
       "summary": "Pilot validation and announced industrial-scale projects are moving hybrid melting from demonstration toward deployment.",
       "whyLabel": "Multiple primary-source signals now cover a year of stable pilot operation, an operating hybrid insulation-glass furnace and a planned large flat-glass installation. Economics, grid capacity and project delivery remain open.",
       "signalIds": [
@@ -43,9 +43,9 @@
       "id": "closed-loop-recycling",
       "name": "Closed-loop glass recycling",
       "category": "Circularity",
-      "status": "Accelerating",
+      "status": "Mature",
       "score": 100,
-      "previousScore": 86,
+      "previousScore": 100,
       "summary": "Cullet is increasingly treated as both a circularity lever and an enabler of lower-energy melting, while collection quality remains the bottleneck.",
       "whyLabel": "Sector guidance now links cullet quality, recycled-content accounting, energy reduction and electrification. Evidence is strong on the need, but infrastructure and contamination constraints limit scale.",
       "signalIds": [
@@ -71,9 +71,9 @@
       "id": "energy-infrastructure",
       "name": "Clean-energy infrastructure",
       "category": "Policy & market",
-      "status": "Accelerating",
+      "status": "Mature",
       "score": 95,
-      "previousScore": 53,
+      "previousScore": 95,
       "summary": "Access to affordable low-carbon electricity, hydrogen and grid capacity is becoming a gating factor for furnace transitions.",
       "whyLabel": "Industry-wide evidence consistently names energy price, electricity availability and infrastructure as deployment constraints. The theme is material but still shaped more by enabling conditions than completed projects.",
       "signalIds": [
@@ -94,7 +94,7 @@
       "category": "Policy & market",
       "status": "Accelerating",
       "score": 80,
-      "previousScore": 72,
+      "previousScore": 80,
       "summary": "A common definition and calculation method for recycled content is emerging as a distinct policy and claims issue.",
       "whyLabel": "The topic has clear policy relevance but currently rests on too few independent evidence families to graduate beyond Candidate.",
       "signalIds": [
