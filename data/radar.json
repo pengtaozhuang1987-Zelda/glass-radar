@@ -2,10 +2,10 @@
   "meta": {
     "product": "Glass / Radar",
     "subtitle": "Evidence-led industry intelligence",
-    "asOf": "2026-12-14",
+    "asOf": "2026-12-16",
     "mode": "automated",
     "notice": "Signals, qualifying new themes and monthly intelligence are published automatically from public-source evidence.",
-    "lastPipelineRun": "2026-12-14T09:44:02.099487+00:00"
+    "lastPipelineRun": "2026-12-16T19:52:29.378032+00:00"
   },
   "themes": [
     {
@@ -35,7 +35,10 @@
         "sig-8395d0963328",
         "sig-0991dd8813af",
         "sig-4d6a1d97e58e",
-        "sig-90c3277ba87d"
+        "sig-90c3277ba87d",
+        "sig-dbfcead6410c",
+        "sig-4ff3e324e680",
+        "sig-447290270a7c"
       ],
       "published": true
     },
@@ -63,7 +66,12 @@
         "sig-4f1ccd7ad062",
         "sig-9bfbe488fea1",
         "sig-e431bcdb5294",
-        "sig-8395d0963328"
+        "sig-8395d0963328",
+        "sig-dbfcead6410c",
+        "sig-4ff3e324e680",
+        "sig-600253192025",
+        "sig-ffc88f830892",
+        "sig-e504040097b9"
       ],
       "published": true
     },
@@ -104,7 +112,8 @@
         "sig-50c66d2e211b",
         "sig-2baeeb2a2f46",
         "sig-398687e8ee9b",
-        "sig-36c50ac8e904"
+        "sig-36c50ac8e904",
+        "sig-3782caf5c4bf"
       ],
       "published": true
     }
@@ -1148,6 +1157,358 @@
         "url": "https://feve.org/simplification_rules"
       },
       "contentHash": "a5259b904b4c40a89157ea36ca54f3421eabf1f23947f7eb95b0562c654686c9",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-dbfcead6410c",
+      "title": "Verallia begins glass production at new hybrid furnace in France",
+      "publishedAt": "2026-12-02",
+      "organisation": "Verallia",
+      "region": "France",
+      "sourceType": "Specialist media",
+      "sourceQuality": "Secondary",
+      "confidence": "High",
+      "maturity": "Operating industrial asset",
+      "themeIds": [
+        "electric-hybrid-melting",
+        "closed-loop-recycling"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "verallia-saint-romain-hybrid-furnace-start",
+      "whatChanged": "Verallia has begun glass production at its new hybrid furnace at the Saint Romain le Puy facility in France, replacing Furnace No. 2.",
+      "whyMatters": "The transition of the Saint Romain le Puy hybrid furnace to hot operation demonstrates the scaling of high-share electric melting (80% electricity, 20% natural gas) into full industrial container manufacturing. It also highlights the dependency of large-scale glass electrification on dedicated transmission grid infrastructure agreements, as evidenced by the RTE partnership.",
+      "practicalImplication": "Technical and operations teams should assess how an 80/20 hybrid configuration interacts with high cullet burdens (reported up to 90%) across colour changes, specifically regarding thermal stability, refractory wear, and pull rate consistency compared to conventional oxy-fuel or regenerative furnaces.",
+      "watchNext": "Third-party audited emissions reporting or sustained production data verifying that the targeted 40% CO2 reduction is achieved alongside stable container quality and the stated 90% cullet rate across long-term commercial runs.",
+      "fact": "The new furnace is designed to operate with 80% low carbon electricity and 20% natural gas, targeting a reduction in CO₂ emissions of approximately 40%.",
+      "interpretation": "First molten glass delivery to forming machines confirms mechanical and electrical commissioning, but the ~40% CO2 reduction and multi-colour 90% cullet handling remain target design specifications rather than verified long-term production metrics. Proven operational viability will require evidence of continuous campaign stability and consistent yield under routine grid supply conditions.",
+      "source": {
+        "title": "Verallia begins glass production at new hybrid furnace in France",
+        "publisher": "glassglobal.com",
+        "url": "https://www.glassglobal.com/news/verallia-begins-glass-production-at-new-hybrid-furnace-in-france-35534.html"
+      },
+      "contentHash": "485cc0ad724ef179878313cc9109bbb9b895208767002d16549c67fd3b9e0bbf",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-4ff3e324e680",
+      "title": "Verescence inaugurates its first hybrid furnace | GlassOnline.com - The World's Leading Glass Industry Website",
+      "publishedAt": "2026-12-08",
+      "organisation": "Verescence",
+      "region": "France",
+      "sourceType": "Specialist media",
+      "sourceQuality": "Secondary",
+      "confidence": "High",
+      "maturity": "Operating industrial asset",
+      "themeIds": [
+        "electric-hybrid-melting",
+        "closed-loop-recycling"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "verescence-first-hybrid-furnace-mers-les-bains",
+      "whatChanged": "Verescence inaugurated its first hybrid furnace at its Mers-les-Bains site in France, designed to reduce CO2 emissions by up to 85 percent and produce Infinite Glass 20 using 20 percent post-consumer recycled glass.",
+      "whyMatters": "The commissioning of a hybrid furnace for cosmetic container glass signals that electric-hybrid melting is progressing from pilot concepts to full-scale production assets in the luxury packaging segment. It also highlights that high-capex furnace conversions (EUR 35 million) remain dependent on public co-funding mechanisms like the EU Just Transition Fund and France 2030 to mitigate financial risk.",
+      "practicalImplication": "Sourcing and packaging teams can evaluate low-carbon cosmetic glass with 20 percent PCR content, but technical teams must monitor whether high electric boost ratios can reliably maintain luxury-grade optical clarity and glass color consistency over continuous production runs.",
+      "watchNext": "Audited operational data verifying sustained long-term CO2 reductions against the claimed 85 percent ceiling, alongside long-run campaign data regarding refractory durability and pull stability on the reconstructed Furnace No. 6.",
+      "fact": "The replacement of Furnace No. 6 at the Mers-les-Bains plant represents a total investment of EUR 35 million, supported by public funding including EUR 3.8 million from the French government and EUR 5 million from the EU and Normandy Region.",
+      "interpretation": "Although the asset has physically restarted and delivered initial production bottles following a 100-day rebuild, the reported 'up to 85 percent' CO2 reduction remains a design target and company claim rather than independently validated operational performance over a multi-year furnace campaign.",
+      "source": {
+        "title": "Verescence inaugurates its first hybrid furnace | GlassOnline.com - The World's Leading Glass Industry Website",
+        "publisher": "glassonline.com",
+        "url": "https://www.glassonline.com/verescence-inaugurates-its-first-hybrid-furnace"
+      },
+      "contentHash": "f9c022441f43dcc3f78fb72d53a7511d7ed0947734018b89ae88718a0174a9c3",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-7a18a5b26d3c",
+      "title": "Transparent Design choose LandGlass furnace again | GlassOnline.com - The World's Leading Glass Industry Website",
+      "publishedAt": "2026-11-24",
+      "organisation": "Transparent Design",
+      "region": "Romania",
+      "sourceType": "Specialist media",
+      "sourceQuality": "Secondary",
+      "confidence": "Medium-high",
+      "maturity": "Operating industrial asset",
+      "themeIds": [],
+      "candidateTheme": "glass-tempering-capacity-expansion",
+      "evidenceFamily": "transparent-design-landglass-furnace-4",
+      "whatChanged": "Transparent Design expanded its flat glass processing capacity in early 2025 by installing its fourth LandGlass tempering furnace, a large-format unit capable of processing glass sheets up to 9 metres long.",
+      "whyMatters": "The installation indicates expanding regional processing capacity for oversized architectural glass (up to 9 metres) in Central and Eastern Europe. It also reflects Chinese processing equipment manufacturer LandGlass securing repeat commercial deployments within the European flat glass processing sector.",
+      "practicalImplication": "Sourcing and facade engineering teams operating in or near Romania gain access to regional 9-metre flat and curved tempered glass processing, potentially reducing lead times and transport complexity compared to importing jumbo elements from more distant processing hubs.",
+      "watchNext": "Documented completion and delivery of commercial architectural projects utilizing 9-metre curved or flat elements from this installation, alongside independent verification of optical quality, roller wave distortion, and yield rates on oversized sheets.",
+      "fact": "In early 2025, Transparent Design added a fourth LandGlass furnace, a large-format furnace capable of processing glass sheets up to 9 metres long.",
+      "interpretation": "The report functions as a trade-media case history and supplier testimonial. While the capital investment and installation of a fourth unit indicate committed physical capacity, operational claims regarding equipment performance, reliability, and advanced bending capabilities reflect vendor and customer PR rather than independent technical or operational audits.",
+      "source": {
+        "title": "Transparent Design choose LandGlass furnace again | GlassOnline.com - The World's Leading Glass Industry Website",
+        "publisher": "glassonline.com",
+        "url": "https://www.glassonline.com/transparent-design-choose-landglass-furnace-again"
+      },
+      "contentHash": "b2b8385eba6543ddd10deaf29df377cd7c93d622e10c10d6f92d6dde46a3aa7c",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-ddb8e7984bc2",
+      "title": "SGD Pharma plans furnace closure at French glass manufacturing site",
+      "publishedAt": "2026-11-29",
+      "organisation": "SGD Pharma",
+      "region": "France",
+      "sourceType": "Specialist media",
+      "sourceQuality": "Secondary",
+      "confidence": "High",
+      "maturity": "Announcement",
+      "themeIds": [],
+      "candidateTheme": "facility-restructuring-and-modernization",
+      "evidenceFamily": "sgd-pharma-sucy-en-brie-furnace-closure-2026",
+      "whatChanged": "SGD Pharma announced plans to close Furnace No. 2 at its pharmaceutical glass manufacturing facility in Sucy-en-Brie, France, amid declining demand for Type III pharmaceutical glass, while planning EUR 19 million in modernization investments for 2027.",
+      "whyMatters": "This reflects structural capacity rationalization in the European pharmaceutical container glass sector, particularly for Type III glass. It demonstrates that past capital expenditure—such as previous furnace rebuilds yielding reported 10% reductions in energy and CO2 emissions—does not fully shield energy-intensive European melting operations from weakened market demand and rising operating costs.",
+      "practicalImplication": "Procurement teams sourcing Type III pharmaceutical glass from Western Europe should evaluate site-specific volume allocations at Sucy-en-Brie, verify dual-sourcing contingencies (such as SGD Pharma's Saint-Quentin-Lamotte facility), and prepare for potential lead-time adjustments as melting capacity at the site is halved.",
+      "watchNext": "Completion of statutory union consultations with the Fédération CGT Verre & Céramique, confirmation of the official shutdown date for Furnace No. 2, and formal board approval or commercial tenders for the planned EUR 19 million modernization project slated for 2027.",
+      "fact": "SGD Pharma intends to invest approximately EUR 19 million in the Sucy-en-Brie site in 2027 to modernize production equipment.",
+      "interpretation": "This development represents a planned corporate restructuring announcement rather than an executed decommissioning. The closure date remains unfinalized pending labor negotiations, and the cited EUR 19 million investment in 2027 is a statement of managerial intent rather than committed capital expenditure or operational modernization.",
+      "source": {
+        "title": "SGD Pharma plans furnace closure at French glass manufacturing site",
+        "publisher": "glassglobal.com",
+        "url": "https://www.glassglobal.com/news/sgd-pharma-plans-furnace-closure-at-french-glass-manufacturing-site-35529.html"
+      },
+      "contentHash": "22dcd658b3dfbed4947980387e940a51cc9dd4aca97303f8dd3938204b93ac93",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-447290270a7c",
+      "title": "Verallia invests EUR 20 million in Vauxrot furnace modernisation",
+      "publishedAt": "2026-11-17",
+      "organisation": "Verallia",
+      "region": "France",
+      "sourceType": "Specialist media",
+      "sourceQuality": "Secondary",
+      "confidence": "High",
+      "maturity": "Announcement",
+      "themeIds": [
+        "electric-hybrid-melting"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "verallia-vauxrot-furnace-modernisation-2026",
+      "whatChanged": "Verallia invested EUR 20 million to modernise its furnace at the Vauxrot plant in Cuffies, France, integrating super-boosted technology to increase electrical energy use from 20% to 25% and reduce CO2 emissions by approximately 11%.",
+      "whyMatters": "This EUR 20 million capital allocation by Verallia demonstrates incremental, capital-intensive deployment of hybrid melting technology in container glass production, scaling electric melting share from 20% to 25% to target localized carbon intensity reductions.",
+      "practicalImplication": "Procurement and technical teams should note that during the five-month shutdown (November 2026 to April 2027), spirits and beer bottle volumes from the Vauxrot plant rely on network redistribution and pre-built inventories rather than active local output.",
+      "watchNext": "Independent validation of post-restart operating data confirming whether the anticipated 11% CO2 emission reduction and the 25% electrical energy melting share are achieved under continuous commercial production.",
+      "fact": "Verallia invested EUR 20 million in a furnace modernisation project at its Vauxrot container glass plant, increasing the share of electrical energy used in melting from 20% to 25%.",
+      "interpretation": "The reported 11% reduction in CO2 emissions and the upgrade to super-boosted technology represent corporate announcements and planned engineering targets associated with an ongoing furnace rebuild, rather than independently verified, long-term operating performance data.",
+      "source": {
+        "title": "Verallia invests EUR 20 million in Vauxrot furnace modernisation",
+        "publisher": "glassglobal.com",
+        "url": "https://www.glassglobal.com/news/verallia-invests-eur-20-million-in-vauxrot-furnace-modernisation-35504.html"
+      },
+      "contentHash": "8bd167713728601dfd4f2f5b11be53243f7b790af46fec37c661239716a92cb3",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-600253192025",
+      "title": "Recycling Post-C onsumer Glass: a Challenge and an Opportunity for the Flat Glass Industry",
+      "publishedAt": "2026-12-16",
+      "organisation": "Saint-Gobain Glass",
+      "region": "United Kingdom",
+      "sourceType": "Research",
+      "sourceQuality": "Primary",
+      "confidence": "High",
+      "maturity": "Pilot",
+      "themeIds": [
+        "closed-loop-recycling"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "saint-gobain-uk-commercial-glass-recovery",
+      "whatChanged": "Saint-Gobain Glass developed and implemented a direct-action strategy to recover post-consumer end-of-life glass from commercial construction and demolition projects in London, bridging the gap to return architectural glass back into new flat glass production.",
+      "whyMatters": "This signal addresses a critical bottleneck in flat glass circularity by moving past the traditional reliance on pre-consumer cullet and tackling post-consumer architectural glass from commercial demolition. Bridging the gap between deconstruction supply chains and flat glass manufacturing directly impacts embodied carbon metrics and scope 3 emissions reductions.",
+      "practicalImplication": "Procurement and sustainability teams must engage directly with deconstruction contractors and waste management networks in metropolitan hubs like London to secure high-purity post-consumer cullet streams that meet stringent flat glass contamination tolerances.",
+      "watchNext": "Commercial scale validation reports detailing consistent metric tons of post-consumer architectural glass successfully remelted into float glass without furnace contamination or quality degradation.",
+      "fact": "It was estimated that the UK produces approximately 200K tonnes of glass waste per annum from demolition and renovation.",
+      "interpretation": "The research and pilot strategy highlight an operational framework developed from an academic thesis and stakeholder interviews. While the approach outlines a direct-action strategy implemented in London, commercial readiness at scale across broader regional markets remains contingent on overcoming stringent contamination thresholds and proving long-term economic viability.",
+      "source": {
+        "title": "Recycling Post-C onsumer Glass: a Challenge and an Opportunity for the Flat Glass Industry",
+        "publisher": "glassonweb.com",
+        "url": "https://www.glassonweb.com/article/recycling-post-c-onsumer-glass-challenge-and-opportunity-flat-glass-industry"
+      },
+      "contentHash": "2c51b4472daef74600c608a4709767634edded7a80a11ec6e1b92c7dc19aeae8",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-ffc88f830892",
+      "title": "Glass for Europe updates its paper on the recycling of end-of-life building glass",
+      "publishedAt": "2026-12-16",
+      "organisation": "Glass for Europe",
+      "region": "Europe",
+      "sourceType": "Industry association report",
+      "sourceQuality": "Primary",
+      "confidence": "High",
+      "maturity": "Policy proposal",
+      "themeIds": [
+        "closed-loop-recycling"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "glass-for-europe-updates-recycling-paper-2024",
+      "whatChanged": "Glass for Europe updated its position paper on the recycling of end-of-life building glass, titled \"A powerful tool to reduce CO2 emissions\", proposing legislative frameworks to move toward a closed-loop system for flat glass.",
+      "whyMatters": "Glass for Europe's updated position paper demonstrates an industry-association push for legislative intervention to scale closed-loop flat glass recycling, moving beyond voluntary corporate initiatives as historical gains plateau.",
+      "practicalImplication": "Sourcing and technical teams should monitor evolving European regulatory frameworks regarding construction and demolition waste sorting, pre-demolition audits, and potential mandates on flat-glass-to-flat-glass closed-loop models that may impact raw material availability and cullet pricing.",
+      "watchNext": "Observable legislative developments concerning the Landfill Directive updates, the adoption of mandatory pre-demolition audits, and formal EU policy responses regarding construction and demolition glass waste targets.",
+      "fact": "Between 2010 and 2018, the average share of cullet used to produce flat glass in Europe increased from 20 to 26%.",
+      "interpretation": "The signal represents an industry association policy proposal and lobbying position aimed at shaping future European legislative frameworks, rather than proven commercial operating performance or independent validation of closed-loop recycling at scale.",
+      "source": {
+        "title": "Glass for Europe updates its paper on the recycling of end-of-life building glass",
+        "publisher": "glassonweb.com",
+        "url": "https://www.glassonweb.com/news/glass-europe-updates-its-paper-recycling-end-life-building-glass"
+      },
+      "contentHash": "f2426618ad36c659387723766c4e9995ec6e95ccb36c9d61c8d39d35a42f8510",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-e504040097b9",
+      "title": "Closed-Loop Recycling of Automotive Glazing: Saint-Gobain Sekurit Achieves an Industry First",
+      "publishedAt": "2026-12-16",
+      "organisation": "Saint-Gobain Sekurit",
+      "region": "France",
+      "sourceType": "Specialist media",
+      "sourceQuality": "Secondary",
+      "confidence": "High",
+      "maturity": "Pilot",
+      "themeIds": [
+        "closed-loop-recycling"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "saint-gobain-sekurit-chantereine-automotive-cullet",
+      "whatChanged": "Saint-Gobain Sekurit, in partnership with Maltha Glass Recycling, successfully introduced 15 tons of cullet recovered from end-of-life automotive windshields into the float glass furnace at Chantereine, France, achieving closed-loop recycling for automotive glazing.",
+      "whyMatters": "The successful trial demonstrates the technical feasibility of processing complex laminated automotive glass containing plastic interlayers into high-purity cullet suitable for direct introduction into a float glass furnace without disrupting the industrial process.",
+      "practicalImplication": "Material and sourcing teams must monitor the development of dedicated collection and processing infrastructure, as scaling closed-loop automotive recycling relies heavily on pre-sorting, logistics, and purity standards rather than furnace chemistry alone.",
+      "watchNext": "Execution and public reporting of the planned industrial-scale trials involving several hundred tons scheduled for the first quarters of 2027.",
+      "fact": "Fifteen tons of cullet directly recovered from end-of-life windshields were introduced into the float glass furnace at Chantereine during a trial announced on 18 November 2026.",
+      "interpretation": "This signal represents a company-announced pilot milestone involving a 15-ton trial batch rather than established commercial operating practice. While it proves technical viability at a small scale, true commercial readiness depends on the consistent, cost-effective scaling demonstrated in upcoming multi-hundred-ton trials.",
+      "source": {
+        "title": "Closed-Loop Recycling of Automotive Glazing: Saint-Gobain Sekurit Achieves an Industry First",
+        "publisher": "glassonweb.com",
+        "url": "https://www.glassonweb.com/news/closed-loop-recycling-automotive-glazing-saint-gobain-sekurit-achieves-industry-first"
+      },
+      "contentHash": "c02318a230c57150f3f266f8f8ae864907751dbd3177a1862f362245f1b78219",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-5cedcec4deb5",
+      "title": "China Glass Holdings Begins Construction on $310M Glass Manufacturing Plant in Egypt",
+      "publishedAt": "2026-12-16",
+      "organisation": "China Glass Holdings Co., Ltd.",
+      "region": "Egypt",
+      "sourceType": "Specialist media",
+      "sourceQuality": "Secondary",
+      "confidence": "High",
+      "maturity": "Announcement",
+      "themeIds": [],
+      "candidateTheme": "capacity expansion",
+      "evidenceFamily": "china-glass-holdings-egypt-plant-construction",
+      "whatChanged": "China Glass Holdings has officially commenced construction on a $310 million glass manufacturing plant in the China-Egypt TEDA Suez Economic and Trade Cooperation Zone in Egypt, featuring a daily production capacity of 1,000 tons of float glass and 800 tons of ultra-clear rolled photovoltaic glass.",
+      "whyMatters": "The commencement of construction by China Glass Holdings on a $310 million facility in Egypt's TEDA Suez zone represents a major geographical expansion of Chinese manufacturing capacity into North Africa, targeting both conventional float glass and ultra-clear rolled photovoltaic glass markets.",
+      "practicalImplication": "Sourcing and procurement teams evaluating regional supply chains should monitor how local production of ultra-clear rolled photovoltaic glass alters availability and pricing dynamics for solar components in the Middle East and African markets once operations commence.",
+      "watchNext": "Independent verification of cold-tank completion, operational commissioning, and actual output volumes as the target start date of late 2025 approaches.",
+      "fact": "China Glass Holdings Co., Ltd. has officially commenced construction of a 2.23-billion-yuan ($310 million) glass production facility spanning 500,000 square meters in the China-Egypt TEDA Suez Economic and Trade Cooperation Zone, with operations expected to begin by the end of 2025.",
+      "interpretation": "This signal reflects an official corporate announcement and groundbreaking event. Groundbreakings and projected operational timelines represent planned capital expenditures rather than proven, steady-state manufacturing output or independent operational validation.",
+      "source": {
+        "title": "China Glass Holdings Begins Construction on $310M Glass Manufacturing Plant in Egypt",
+        "publisher": "glassonweb.com",
+        "url": "https://www.glassonweb.com/news/china-glass-holdings-begins-construction-310m-glass-manufacturing-plant-egypt"
+      },
+      "contentHash": "6917f264bccd740823d464bb03e09d29371ccd979b383ac207646c6891b7be8d",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-c1b92814790c",
+      "title": "NorthGlass delivers breakthrough for Guandong jumbo glass project | GlassOnline.com - The World's Leading Glass Industry Website",
+      "publishedAt": "2026-12-16",
+      "organisation": "NorthGlass",
+      "region": "China",
+      "sourceType": "Specialist media",
+      "sourceQuality": "Secondary",
+      "confidence": "High",
+      "maturity": "Operating industrial asset",
+      "themeIds": [],
+      "candidateTheme": "jumbo-architectural-glass",
+      "evidenceFamily": "northglass-guangdong-jumbo-glass-2026-12-16",
+      "whatChanged": "NorthGlass supplied an oversized 10 by 3 metre double-laminated Low-E 4SG insulating glass unit for a private villa project in Taishan, Guangdong, China.",
+      "whyMatters": "This signal demonstrates the successful delivery and installation of an extreme-format (10 by 3 metre) double-laminated Low-E 4SG insulating glass unit for a high-end residential application. It highlights ongoing capabilities in fabricating and supplying oversized architectural glass assemblies combining multiple high-performance features (laminate, Low-E coating, and 4SG edge seal technology) for complex spatial requirements.",
+      "practicalImplication": "Technical and sourcing teams evaluating ultra-large architectural envelopes must account for the specialized handling, transport, structural engineering, and framing interfaces required for 10-meter insulating glass units. While fabrication is demonstrated, supply chain logistics and specialized installation equipment remain critical bottlenecks for projects specifying this scale.",
+      "watchNext": "Independent verification of long-term in-situ edge-seal durability (specifically the 4SG spacer system) under regional thermal stress, or subsequent replication of similar 10-meter formats in commercial rather than residential projects.",
+      "fact": "NorthGlass has supplied an oversized 10 by 3 metre double-laminated Low-E 4SG insulating glass unit for a private villa in Taishan, Guangdong, China, announced on 16 December 2026.",
+      "interpretation": "The source material represents a company announcement published in specialist media detailing a completed installation at a private villa. While framed as an operating asset installation, the report relies on manufacturer claims and lacks independent technical validation of thermal performance or structural longevity over time.",
+      "source": {
+        "title": "NorthGlass delivers breakthrough for Guandong jumbo glass project | GlassOnline.com - The World's Leading Glass Industry Website",
+        "publisher": "glassonline.com",
+        "url": "https://www.glassonline.com/northglass-delivers-breakthrough-for-guandong-jumbo-glass-project"
+      },
+      "contentHash": "cb3b1de646c185a3a6e98274bb45824789b70de4bf1a5edbfd98a83f05c434dd",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-73a6dd27aeef",
+      "title": "Cugher Glass: variable data printing in action | GlassOnline.com - The World's Leading Glass Industry Website",
+      "publishedAt": "2026-12-15",
+      "organisation": "Cugher Glass",
+      "region": "Global",
+      "sourceType": "Specialist media",
+      "sourceQuality": "Secondary",
+      "confidence": "Medium-high",
+      "maturity": "Announcement",
+      "themeIds": [],
+      "candidateTheme": "digital-printing-technology",
+      "evidenceFamily": "cugher-glass-d-code-variable-data-printing",
+      "whatChanged": "Cugher Glass introduced D-CODE, a solution for industrial glass production that enables real-time variable data printing such as logos, QR codes, and DataMatrix codes directly onto glass with no setup time.",
+      "whyMatters": "The introduction of D-CODE by Cugher Glass highlights an ongoing industry effort to integrate digital flexibility into traditional industrial glass manufacturing lines, specifically targeting traceability and customization through variable data like QR codes and DataMatrix marks.",
+      "practicalImplication": "Technical and production teams may evaluate how digital variable-data printing modules integrate into existing screen-printing workflows to reduce setup times for serialization or custom branding without disrupting established throughput.",
+      "watchNext": "Independent validation of long-term operational uptime, ink durability in harsh environments, and documented commercial deployments outside of vendor announcements.",
+      "fact": "On 15 December 2026, Cugher Glass announced D-CODE for printing variable data directly onto glass with no setup time required for graphic changes.",
+      "interpretation": "The signal reflects a vendor announcement regarding product capabilities and operational flexibility; it does not constitute independent validation of commercial readiness or proven operating performance at scale.",
+      "source": {
+        "title": "Cugher Glass: variable data printing in action | GlassOnline.com - The World's Leading Glass Industry Website",
+        "publisher": "glassonline.com",
+        "url": "https://www.glassonline.com/cugher-glass-variable-data-printing-in-action"
+      },
+      "contentHash": "ad72023ac7ee7d2541bd5dea1bf6aa1b3380273abc4cd63b7bda1bc8b610f0dd",
+      "publicationMode": "automatic",
+      "published": true
+    },
+    {
+      "id": "sig-3782caf5c4bf",
+      "title": "GfE presents method for calculating recycled content in flat glass | GlassOnline.com - The World's Leading Glass Industry Website",
+      "publishedAt": "2026-12-15",
+      "organisation": "Glass for Europe",
+      "region": "Europe",
+      "sourceType": "Specialist media",
+      "sourceQuality": "Secondary",
+      "confidence": "High",
+      "maturity": "Announcement",
+      "themeIds": [
+        "recycled-content-rules"
+      ],
+      "candidateTheme": null,
+      "evidenceFamily": "gfe-recycled-content-method-flat-glass",
+      "whatChanged": "Glass for Europe presented a harmonised methodology for calculating and reporting recycled content by mass in flat glass at a Construction Products Europe workshop on December 9, 2026.",
+      "whyMatters": "The establishment of a harmonized calculation methodology by Glass for Europe addresses a foundational ambiguity in circular construction metrics: defining and quantifying recycled content by mass for flat glass. Because this framework bridges technical member definitions and ongoing policy discussions around upcoming regulations like the Circular Economy Act, it serves as a critical step toward standardizing sustainability claims across the European flat glass sector.",
+      "practicalImplication": "Flat glass manufacturers, technical teams, and material sourcing divisions must review their internal tracking of internal and external cullet inputs to align with the newly proposed mass-balance and terminology standards. Sourcing strategies will need to increasingly prioritize high-quality glass cullet fractions to satisfy rigorous reporting thresholds under emerging compliance scenarios.",
+      "watchNext": "Observable milestones include formal adoption or referencing of Glass for Europe's methodology by CEN/TC 350, subsequent integration or feedback from the European Commission regarding the Circular Economy Act, and empirical evidence of manufacturers deploying the single calculation across commercial production lines.",
+      "fact": "On December 9, 2026, Iva Ganev presented Glass for Europe's harmonised methodology on behalf of its Environment Committee at Construction Products Europe's \"Unlocking circular construction workshop.\"",
+      "interpretation": "This signal represents a stakeholder-led announcement and standard-setting initiative rather than proven operational performance or mandatory regulatory enforcement. While the methodology provides a structured approach for calculating recycled content and has gained positive visibility among standardization bodies and external industries, it remains a self-reported framework and proposition to policymakers until officially codified or independently validated in commercial practice.",
+      "source": {
+        "title": "GfE presents method for calculating recycled content in flat glass | GlassOnline.com - The World's Leading Glass Industry Website",
+        "publisher": "glassonline.com",
+        "url": "https://www.glassonline.com/gfe-presents-method-for-calculating-recycled-content-in-flat-glass"
+      },
+      "contentHash": "affb45c40853fd3ea8af5af51550dc4fee7601c1e6496a89e6c0b618d918a28b",
       "publicationMode": "automatic",
       "published": true
     }
