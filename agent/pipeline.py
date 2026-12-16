@@ -43,6 +43,7 @@ _BUDGET_SECONDS = int(os.getenv("PIPELINE_BUDGET_SECONDS", "3000"))
 _ROBOTS_CACHE: dict[str, RobotFileParser] = {}
 _AI_CLIENT: Any = None
 _DAILY_EXHAUSTED_MODELS: set[str] = set()
+_MODEL_FAILURES: dict[str, int] = {}
 HTTP_TIMEOUT = (6, 12)
 SKIP_URL_RE = re.compile(
     r"(?:\.(?:pdf|ashx|zip|png|jpe?g|gif|svg|docx?|xlsx?)$|/(?:catalogs?|related|mission|members|privacy|cookie|contact|about|careers?)(?:/|$))",
@@ -394,17 +395,26 @@ def call_ai_json(
     temperature: float = 0.1,
     fallback_model: str | None = None,
 ) -> dict[str, Any] | None:
-    """Call OpenAI-compatible AI endpoint with JSON validation, retries, and daily-quota fallback."""
+    """Call OpenAI-compatible AI endpoint with JSON validation, retries, and resilient fallback."""
     client = _openai_client()
     if client is None or budget_exceeded(20):
         if client is not None:
             log("INFO Skipping AI call; collection time budget is nearly exhausted.")
         return None
-    active_model = fallback_model if (model in _DAILY_EXHAUSTED_MODELS and fallback_model) else model
+    can_fallback = bool(
+        fallback_model
+        and fallback_model != model
+        and fallback_model not in _DAILY_EXHAUSTED_MODELS
+    )
+    use_fallback_immediately = (
+        model in _DAILY_EXHAUSTED_MODELS or _MODEL_FAILURES.get(model, 0) >= 2
+    )
+    active_model = fallback_model if (use_fallback_immediately and can_fallback) else model
     if active_model in _DAILY_EXHAUSTED_MODELS:
         return None
+    attempts = 2 if (active_model == model and can_fallback) else max_retries
     last_error: Exception | None = None
-    for attempt in range(1, max_retries + 1):
+    for attempt in range(1, attempts + 1):
         if budget_exceeded(20):
             log("INFO Skipping remaining AI retries; collection time budget is nearly exhausted.")
             break
@@ -427,6 +437,7 @@ def call_ai_json(
             missing = [k for k in required_keys if k not in parsed]
             if missing:
                 raise ValueError(f"Missing required JSON keys: {missing}")
+            _MODEL_FAILURES[active_model] = 0
             # Gentle pacing to stay well within Gemini free-tier RPM limits
             time.sleep(min(0.8, max(0.0, budget_remaining() - 20)))
             return parsed
@@ -437,22 +448,24 @@ def call_ai_json(
             if "generaterequestsperday" in lowered or "perday" in lowered:
                 log(f"WARN Daily quota exhausted for {active_model}.")
                 _DAILY_EXHAUSTED_MODELS.add(active_model)
-                if fallback_model and fallback_model != active_model and fallback_model not in _DAILY_EXHAUSTED_MODELS:
-                    log(f"INFO Falling back to {fallback_model}.")
-                    return call_ai_json(
-                        fallback_model,
-                        system_prompt,
-                        user_prompt,
-                        required_keys=required_keys,
-                        max_retries=max_retries,
-                        temperature=temperature,
-                        fallback_model=None,
-                    )
-                return None
-            if attempt < max_retries:
+                break
+            if attempt < attempts:
                 delay = 6 * attempt if ("429" in lowered or "rate" in lowered or "quota" in lowered) else 1.5 * attempt
                 time.sleep(min(delay, max(0.0, budget_remaining() - 20)))
-    log(f"WARN AI JSON call failed ({active_model}) after {max_retries} attempts: {last_error}")
+
+    _MODEL_FAILURES[active_model] = _MODEL_FAILURES.get(active_model, 0) + 1
+    if active_model == model and can_fallback:
+        log(f"WARN {active_model} unavailable ({last_error}); falling back to {fallback_model}.")
+        return call_ai_json(
+            fallback_model,
+            system_prompt,
+            user_prompt,
+            required_keys=required_keys,
+            max_retries=max_retries,
+            temperature=temperature,
+            fallback_model=None,
+        )
+    log(f"WARN AI JSON call failed ({active_model}) after {attempts} attempts: {last_error}")
     return None
 
 
